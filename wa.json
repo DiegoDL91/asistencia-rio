@@ -11,25 +11,25 @@
   {
    "id": "DEV",
    "name": "Devoluciones",
-   "req": null,
+   "req": 10,
    "vac": null
   },
   {
    "id": "PART",
    "name": "Particularidades",
-   "req": null,
+   "req": 10,
    "vac": null
   },
   {
    "id": "UPS1",
    "name": "UPS 1",
-   "req": null,
+   "req": 6,
    "vac": null
   },
   {
    "id": "UPS2",
    "name": "UPS 2",
-   "req": null,
+   "req": 10,
    "vac": null
   }
  ],
