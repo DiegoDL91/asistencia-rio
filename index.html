@@ -133,14 +133,14 @@ footer{color:var(--mute);font-size:.78rem}
 <section>
   <h2 id="t-title">Por turno</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Turno</th><th>Plantilla</th><th>Presentes</th><th>Tarde</th><th>Ausencia (sin registro)</th><th>Aún no inicia</th><th>Avance</th></tr></thead>
+    <thead><tr><th>Turno</th><th>Plantilla</th><th>Presentes</th><th>Tarde</th><th>Faltas</th><th>Aún no inicia</th><th>Avance</th></tr></thead>
     <tbody id="rows"></tbody><tfoot id="foot"></tfoot>
   </table></div>
-  <div class="legend"><span style="--c:var(--blue)">Presentes</span><span style="--c:var(--bad)">Ausencia (sin registro)</span><span style="--c:var(--idle)">Aún no inicia</span></div>
+  <div class="legend"><span style="--c:var(--blue)">Presentes</span><span style="--c:var(--bad)">Faltas</span><span style="--c:var(--idle)">Aún no inicia</span></div>
 </section>
 
 <div class="grid2">
-  <section><h2>Ausencias (sin registro)</h2><div id="miss"></div></section>
+  <section><h2>Faltas</h2><div id="miss"></div></section>
   <section><h2>Llegaron tarde</h2><div id="late"></div></section>
 </div>
 
@@ -268,7 +268,7 @@ function render(){
   else p2="Día completo";
   el("cut").innerHTML='<span class="pillinfo">'+p1+'</span><span class="pillinfo">'+p2+'</span><span class="pillinfo">Última actualización: '+fmtUpd()+'</span>';
   var unit=S.day=="week"?"registros día-persona":"personas";
-  el("tiles").innerHTML=[["Presentes",tot.ok],["Llegaron tarde (incluidos)",tot.late],["Ausencias (sin registro)",tot.miss],["Turno aún no inicia",tot.pend]].map(function(t){return'<div class="tile"><div class="n">'+t[1]+'</div><div class="l">'+t[0]+"</div></div>"}).join("");
+  el("tiles").innerHTML=[["Presentes",tot.ok],["Llegaron tarde (incluidos)",tot.late],["Faltas",tot.miss],["Turno aún no inicia",tot.pend]].map(function(t){return'<div class="tile"><div class="n">'+t[1]+'</div><div class="l">'+t[0]+"</div></div>"}).join("");
   el("t-title").textContent="Por turno ("+tot.pl+" "+unit+")";
   var h="";
   GROUPS.forEach(function(g){
