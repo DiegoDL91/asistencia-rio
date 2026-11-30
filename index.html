@@ -269,23 +269,26 @@ function render(){
   el("cut").innerHTML='<span class="pillinfo">'+p1+'</span><span class="pillinfo">'+p2+'</span><span class="pillinfo">Última actualización: '+fmtUpd()+'</span>';
   var unit=S.day=="week"?"registros día-persona":"personas";
   el("tiles").innerHTML=[["Presentes",tot.ok],["Llegaron tarde (incluidos)",tot.late],["Faltas",tot.miss],["Turno aún no inicia",tot.pend]].map(function(t){return'<div class="tile"><div class="n">'+t[1]+'</div><div class="l">'+t[0]+"</div></div>"}).join("");
-  el("t-title").textContent="Por turno ("+tot.pl+" "+unit+")";
-  var h="";
+  
+  var h="",TR=0,TV=0;
+  var REQ=function(t,real){var r=(S.day==D.cut.day&&D.req&&D.req[t]!=null)?D.req[t]:real;return r};
   GROUPS.forEach(function(g){
+    var GR=0,GV=0;
     var gq=rs.filter(function(r){return r.c==g.c});if(!gq.length)return;
     if(h)h+='<tr class="gap"><td colspan="7"></td></tr>';
     h+='<tr class="grp"><td colspan="7">'+CN[g.c]+"</td></tr>";
     g.t.forEach(function(t){
       var q=rs.filter(function(r){return r.t==t});if(!q.length)return;
       var n=function(k){return q.filter(function(r){return r.k==k}).length};
-      var ok=n("ok")+n("late"),ms=n("miss"),pe=n("pend"),pl=q.length;
-      h+="<tr><td>"+TN[t]+"</td><td>"+pl+"</td><td>"+ok+"</td><td>"+n("late")+"</td><td>"+ms+"</td><td>"+pe+"</td><td><div class='bar' role='img' aria-label='"+ok+" presentes, "+ms+" sin registro, "+pe+" aún no inicia'><i style='width:"+ok/pl*100+"%;background:var(--blue)'></i><i style='width:"+ms/pl*100+"%;background:var(--bad)'></i><i style='width:"+pe/pl*100+"%;background:var(--idle)'></i></div></td></tr>";
+      var ok=n("ok")+n("late"),ms=n("miss"),pe=n("pend"),pl=q.length,rq=REQ(t,pl),vc=Math.max(rq-pl,0);GR+=rq;GV+=vc;
+      h+="<tr><td>"+TN[t]+"</td><td>"+rq+"</td><td>"+ok+"</td><td>"+n("late")+"</td><td>"+ms+"</td><td>"+pe+"</td><td><div class='bar' role='img' aria-label='"+ok+" presentes, "+ms+" sin registro, "+pe+" aún no inicia'><i style='width:"+ok/pl*100+"%;background:var(--blue)'></i><i style='width:"+ms/pl*100+"%;background:var(--bad)'></i><i style='width:"+pe/pl*100+"%;background:var(--idle)'></i></div></td></tr>";
     });
     var m=function(k){return gq.filter(function(r){return r.k==k}).length};
-    h+='<tr class="sub"><td>Subtotal '+(g.c=="P"?"PRH":"UPS")+"</td><td>"+gq.length+"</td><td>"+(m("ok")+m("late"))+"</td><td>"+m("late")+"</td><td>"+m("miss")+"</td><td>"+m("pend")+"</td><td></td></tr>";
+    h+='<tr class="sub"><td>Subtotal '+(g.c=="P"?"PRH":"UPS")+"</td><td>"+GR+"</td><td>"+(m("ok")+m("late"))+"</td><td>"+m("late")+"</td><td>"+m("miss")+"</td><td>"+m("pend")+"</td><td></td></tr>";TR+=GR;TV+=GV;
   });
+  el("t-title").textContent="Por turno ("+(S.day==D.cut.day?TR:tot.pl)+" "+unit+")";
   el("rows").innerHTML=h||'<tr><td colspan="7" class="empty">Sin datos para esta combinación.</td></tr>';
-  el("foot").innerHTML="<tr><td>TOTAL</td><td>"+tot.pl+"</td><td>"+tot.ok+"</td><td>"+tot.late+"</td><td>"+tot.miss+"</td><td>"+tot.pend+"</td><td></td></tr>";
+  el("foot").innerHTML="<tr><td>TOTAL</td><td>"+TR+"</td><td>"+tot.ok+"</td><td>"+tot.late+"</td><td>"+tot.miss+"</td><td>"+tot.pend+"</td><td></td></tr>";
   el("miss").innerHTML=pills(rs.filter(function(r){return r.k=="miss"}),"bad",false);
   el("late").innerHTML=pills(rs.filter(function(r){return r.k=="late"}),"pink",true);
   var nt=[];
