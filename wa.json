@@ -1,0 +1,32 @@
+{
+ "updated": "",
+ "today": "2026-11-30",
+ "clients": [
+  {
+   "id": "PRH",
+   "name": "PRH",
+   "req": 89,
+   "vac": 5
+  },
+  {
+   "id": "UPS1",
+   "name": "UPS 1",
+   "req": null,
+   "vac": null
+  },
+  {
+   "id": "UPS2",
+   "name": "UPS 2",
+   "req": null,
+   "vac": null
+  },
+  {
+   "id": "PROY",
+   "name": "Proyectos",
+   "req": null,
+   "vac": null
+  }
+ ],
+ "days": {},
+ "msgs": {}
+}

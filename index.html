@@ -82,6 +82,15 @@ li{margin:3px 0}
 .note{background:#fbe9f4;border-left:4px solid var(--pink);border-radius:8px;padding:10px 14px;font-size:.86rem;color:var(--mute)}
 footer{color:var(--mute);font-size:.78rem}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tab{font-family:var(--f-head);font-weight:600;font-size:.9rem;color:#fff;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 20px;cursor:pointer}
+.tab:hover{background:rgba(255,255,255,.25)}
+.tab[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.watbl td,.watbl th{text-align:center}.watbl td:first-child,.watbl th:first-child{text-align:left}
+.watbl{min-width:980px}.watbl tfoot td{font-weight:600;background:var(--soft)}
+.watbl .empty{color:var(--idle)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -94,9 +103,13 @@ footer{color:var(--mute);font-size:.78rem}
       <div class="cut" id="cut"></div>
     </div>
   </div>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab" id="tab-nomi" role="tab" aria-selected="true">Registro Nomilinea</button>
+    <button type="button" class="tab" id="tab-wa" role="tab" aria-selected="false">Reporte de supervisoras (WhatsApp)</button>
+  </div>
 </div></div>
 
-<div class="wrap">
+<div class="wrap" id="v-nomi">
 <div class="filters">
   <div class="weekbar">
     <button type="button" class="nav" id="wprev" aria-label="Semana anterior">◂</button>
@@ -138,6 +151,33 @@ footer{color:var(--mute);font-size:.78rem}
   </ul>
 </section>
 <footer>Fuente: Nomilinea, módulos Control de Asistencia y Empleados. Lectura sin cambios en la plataforma. <span id="upd"></span></footer>
+</div>
+
+<div class="wrap" id="v-wa" hidden>
+<div class="filters">
+  <div class="weekbar">
+    <button type="button" class="nav" id="wa-prev" aria-label="Día anterior">◂</button>
+    <div class="wlabel" id="wa-label"></div>
+    <button type="button" class="nav" id="wa-next" aria-label="Día siguiente">▸</button>
+  </div>
+</div>
+<section>
+  <h2>Cobertura por cliente</h2>
+  <div class="scroll"><table class="watbl">
+    <thead><tr><th>Cliente</th><th>Plantilla requerida</th><th>Asist. Mat.</th><th>Asist. Vesp.</th><th>Asist. Noc.</th><th>Aus. Mat.</th><th>Aus. Vesp.</th><th>Aus. Noc.</th><th>Total asistentes</th><th>Total faltas</th><th>Nivel de servicio</th><th>Vacantes</th></tr></thead>
+    <tbody id="wa-rows"></tbody><tfoot id="wa-foot"></tfoot>
+  </table></div>
+  <div class="note" id="wa-note" style="display:block"></div>
+</section>
+<section>
+  <h2>Cómo se calcula</h2>
+  <ul>
+    <li>Los datos salen de los mensajes que las supervisoras envían por WhatsApp (por ejemplo «Asistencia Matutino! 31 de 34»): primer número = asistentes, segundo = plantilla del turno reportado.</li>
+    <li>Ausentes del turno = plantilla del turno − asistentes. Total faltas = plantilla requerida − total de asistentes. Nivel de servicio = total de asistentes ÷ plantilla requerida.</li>
+    <li>Este apartado es independiente de Nomilinea; los dos pueden no coincidir.</li>
+  </ul>
+</section>
+<footer>Fuente: reportes de supervisoras por WhatsApp. <span id="wa-upd"></span></footer>
 </div>
 
 <script>
@@ -269,6 +309,42 @@ function start(data){
 fetch("data.json?v="+Date.now()).then(function(r){return r.json()}).then(start).catch(function(){
   document.getElementById("note").style.display="block";document.getElementById("note").textContent="No se pudieron cargar los datos. Intenta recargar la página.";
 });
+var WA=null,WAday=null;
+function waFmt(iso){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);var n=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return n[d.getDay()]+" "+d.getDate()+" de "+m[d.getMonth()]+" de "+d.getFullYear()}
+function waShift(iso,k){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]+k);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function waRender(){
+  var days=WA.days||{},rep=days[WAday]||{};
+  document.getElementById("wa-label").textContent=waFmt(WAday);
+  var T=["mat","vesp","noc"],tot={req:0,asi:0,aus:[0,0,0],a:[0,0,0],vac:0,any:false,haveReq:false},html="";
+  function cell(v){return v==null?'<span class="empty">—</span>':v}
+  WA.clients.forEach(function(c){
+    var r=rep[c.id]||{},asi=[null,null,null],aus=[null,null,null],sum=0,got=false;
+    T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=Math.max(e.de-e.asi,0);sum+=e.asi;got=true;tot.a[i]+=e.asi;tot.aus[i]+=aus[i]}});
+    var req=c.req,vac=c.vac;
+    if(req!=null){tot.req+=req;tot.haveReq=true}
+    if(vac!=null)tot.vac+=vac;
+    if(got){tot.asi+=sum;tot.any=true}
+    var falt=(got&&req!=null)?Math.max(req-sum,0):null,pct=(got&&req)?Math.round(sum/req*100)+"%":null;
+    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(falt)+"</td><td>"+cell(pct)+"</td><td>"+cell(vac)+"</td></tr>";
+  });
+  document.getElementById("wa-rows").innerHTML=html;
+  var f=tot.haveReq&&tot.any?Math.max(tot.req-tot.asi,0):null,pc=(tot.haveReq&&tot.any&&tot.req)?Math.round(tot.asi/tot.req*100)+"%":null;
+  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td>"+cell(pc)+"</td><td>"+cell(tot.vac||null)+"</td></tr>";
+  var n=document.getElementById("wa-note"),msgs=(WA.msgs||{})[WAday];
+  n.textContent=tot.any?(msgs&&msgs.length?"Mensajes recibidos: "+msgs.join(" · "):""):"Aún no hay reportes de supervisoras para este día.";
+  n.style.display=n.textContent?"block":"none";
+  document.getElementById("wa-next").disabled=WAday>=WA.today;
+  document.getElementById("wa-upd").textContent=WA.updated?"Última actualización: "+WA.updated+".":"";
+}
+function showTab(w){
+  document.getElementById("v-nomi").hidden=(w!="nomi");document.getElementById("v-wa").hidden=(w!="wa");
+  document.getElementById("tab-nomi").setAttribute("aria-selected",w=="nomi");document.getElementById("tab-wa").setAttribute("aria-selected",w=="wa");
+}
+document.getElementById("tab-nomi").onclick=function(){showTab("nomi")};
+document.getElementById("tab-wa").onclick=function(){showTab("wa")};
+document.getElementById("wa-prev").onclick=function(){WAday=waShift(WAday,-1);waRender()};
+document.getElementById("wa-next").onclick=function(){if(WAday<WA.today){WAday=waShift(WAday,1);waRender()}};
+fetch("wa.json?v="+Date.now()).then(function(r){return r.json()}).then(function(w){WA=w;WAday=w.today;waRender()}).catch(function(){});
 </script>
 </body>
 </html>
