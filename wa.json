@@ -21,8 +21,14 @@
    "vac": null
   },
   {
-   "id": "PROY",
-   "name": "Proyectos",
+   "id": "DEV",
+   "name": "Devoluciones",
+   "req": null,
+   "vac": null
+  },
+  {
+   "id": "PART",
+   "name": "Particularidades",
    "req": null,
    "vac": null
   }
