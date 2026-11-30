@@ -341,12 +341,12 @@ function waRender(){
     if(got){tot.asi+=sum;tot.any=true;if(req!=null)tot.rr+=req}
     var falt=(got&&req!=null)?Math.max(req-sum,0):null,ok=got&&req;
     var inc=ok?(req-sum)/req:null;
-    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(falt)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(sum/req):null)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(inc):null)+"</td><td>"+cell(vac)+"</td></tr>";
+    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(falt)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(sum/req):null)+"</td><td>"+cell(vac)+"</td></tr>";
   });
   document.getElementById("wa-rows").innerHTML=html;
   var okT=tot.haveReq&&tot.any&&tot.rr,incT=okT?(tot.rr-tot.asi)/tot.rr:null;
   var f=okT?Math.max(tot.rr-tot.asi,0):null;
-  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.asi/tot.rr):null)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(incT):null)+"</td><td>"+cell(tot.vac||null)+"</td></tr>";
+  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.asi/tot.rr):null)+"</td><td>"+cell(tot.vac||null)+"</td></tr>";
   var names=[["mat","Matutino"],["vesp","Vespertino"],["noc","Nocturno"],["part","Matutino Particular"]],ph="";
   names.forEach(function(n){var x=pt[n[0]];if(okT&&x.s){var i2=(x.d-x.a)/tot.rr;ph+="<tr><td>"+n[1]+"</td><td>"+pc(x.a/tot.rr)+"</td><td class=\""+waCls(i2)+"\">"+pc(i2)+"</td></tr>"}else ph+="<tr><td>"+n[1]+"</td><td><span class=\"empty\">—</span></td><td><span class=\"empty\">—</span></td></tr>"});
   ph+="<tr><td><b>TOTAL</b></td><td><b>"+(okT?pc(tot.asi/tot.rr):"—")+"</b></td><td class=\""+waCls(incT)+"\"><b>"+(okT?pc(incT):"—")+"</b></td></tr>";
