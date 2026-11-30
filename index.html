@@ -189,10 +189,10 @@ footer{color:var(--mute);font-size:.78rem}
 </div>
 
 <script>
-var TN={MP:"Matutino PRH",PA:"Matutino Particularidades",DV:"Matutino Devoluciones",MU:"Matutino UPS",VU:"Vespertino UPS",VP:"Vespertino PRH",NO:"Nocturno PRH"};
+var TN={MP:"Matutino PRH",PA:"Matutino Particularidades",DV:"Matutino Devoluciones",U1:"Matutino UPS 1",MU:"Matutino UPS 2",VU:"Vespertino UPS 2",VP:"Vespertino PRH",NO:"Nocturno PRH"};
 var CN={P:"CEDIS PENGUIN RANDOM HOUSE",U:"CEDIS UPS EL SABINO"};
-var GROUPS=[{c:"P",t:["MP","PA","DV","VP","NO"]},{c:"U",t:["MU","VU"]}];
-var ORDER=["MP","PA","DV","VP","NO","MU","VU"];
+var GROUPS=[{c:"P",t:["MP","PA","DV","VP","NO"]},{c:"U",t:["U1","MU","VU"]}];
+var ORDER=["MP","PA","DV","VP","NO","U1","MU","VU"];
 var D=null,P=[],DAYS=[],WEEKS=[],LOADED={},S={week:null,day:null,center:"*",shift:"*"};
 var MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 var WD=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],WDL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -211,7 +211,7 @@ function buildCalendar(){
   D.cols.forEach(function(c){LOADED[c]=1});
 }
 function mins(t){var a=t.split(":");return +a[0]*60+ +a[1]}
-function late(t,h){var m=mins(h);if(t=="MP")return m>7*60+15;if(t=="PA"||t=="MU")return m>8*60+15;return false}
+function late(t,h){var m=mins(h);if(t=="MP")return m>7*60+15;if(t=="PA"||t=="MU"||t=="U1")return m>8*60+15;return false}
 function classify(p,day){
   var v=p.d[day];
   if(v=="D"||v=="N")return null;

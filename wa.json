@@ -1,5 +1,5 @@
 {
- "updated": "lun 30 de nov, 1:21 p.m.",
+ "updated": "lun 30 de nov, 1:51 p.m.",
  "today": "2026-11-30",
  "clients": [
   {
@@ -33,11 +33,11 @@
    "PRH": {
     "mat": {
      "asi": 24,
-     "de": 33
+     "de": 34
     },
     "vesp": {
      "asi": 8,
-     "de": 14
+     "de": 12
     }
    },
    "PART": {
@@ -72,7 +72,7 @@
  },
  "msgs": {
   "2026-11-30": [
-   "Datos tomados de Nomilinea a la 1:21 p.m. (no de mensajes de WhatsApp)."
+   "Datos tomados de Nomilinea a la 1:51 p.m. (no de mensajes de WhatsApp)."
   ]
  }
 }
