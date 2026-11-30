@@ -158,10 +158,12 @@ footer{color:var(--mute);font-size:.78rem}
 <div class="wrap" id="v-wa" hidden>
 <div class="filters">
   <div class="weekbar">
-    <button type="button" class="nav" id="wa-prev" aria-label="Día anterior">◂</button>
-    <div class="wlabel" id="wa-label"></div>
-    <button type="button" class="nav" id="wa-next" aria-label="Día siguiente">▸</button>
+    <button type="button" class="nav" id="wa-wprev" aria-label="Semana anterior">◂</button>
+    <div class="wlabel" id="wa-wlabel"></div>
+    <button type="button" class="nav" id="wa-wnext" aria-label="Semana siguiente">▸</button>
+    <button type="button" class="chip" id="wa-wall">Semana completa</button>
   </div>
+  <div class="days" id="wa-days"></div>
 </div>
 <section>
   <h2>Cobertura por cliente</h2>
@@ -324,10 +326,34 @@ fetch("data.json?v="+Date.now()).then(function(r){return r.json()}).then(start).
 var WA=null,WAday=null;
 function waFmt(iso){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);var n=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return n[d.getDay()]+" "+d.getDate()+" de "+m[d.getMonth()]+" de "+d.getFullYear()}
 function waShift(iso,k){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]+k);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var WK=null;
+function waMon(iso){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);var k=(d.getDay()+6)%7;return waShift(iso,-k)}
+function waWeekNum(mon){var p=mon.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+3));var y=new Date(Date.UTC(d.getUTCFullYear(),0,4));return 1+Math.round(((d-y)/864e5-3+((y.getUTCDay()+6)%7))/7)}
+function waRep(){
+  var days=WA.days||{};
+  if(WAday!="week")return days[WAday]||{};
+  var out={},cnt={};
+  for(var i=0;i<7;i++){var k=waShift(WK,i),r=days[k];if(!r)continue;
+    Object.keys(r).forEach(function(c){Object.keys(r[c]).forEach(function(t){var e=r[c][t];out[c]=out[c]||{};cnt[c]=cnt[c]||{};var o=out[c][t]=out[c][t]||{asi:0,de:0};o.asi+=e.asi;o.de+=e.de;cnt[c][t]=(cnt[c][t]||0)+1})})}
+  Object.keys(out).forEach(function(c){Object.keys(out[c]).forEach(function(t){var n=cnt[c][t];out[c][t].asi=Math.round(out[c][t].asi/n);out[c][t].de=Math.round(out[c][t].de/n)})});
+  return out}
+function waBar(){
+  var M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],W=["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"];
+  var s=waShift(WK,0),e=waShift(WK,6),sp=s.split("-"),ep=e.split("-");
+  document.getElementById("wa-wlabel").textContent="Semana "+waWeekNum(WK)+" · "+(+sp[2])+" "+M[+sp[1]-1]+"–"+(+ep[2])+" "+M[+ep[1]-1];
+  document.getElementById("wa-wprev").disabled=false;
+  document.getElementById("wa-wnext").disabled=waShift(WK,7)>WA.today;
+  var all=document.getElementById("wa-wall");all.setAttribute("aria-pressed",WAday=="week");all.style.background=WAday=="week"?"var(--navy)":"";all.style.color=WAday=="week"?"#fff":"";
+  var box=document.getElementById("wa-days");box.innerHTML="";
+  for(var i=0;i<7;i++){(function(k,i){var b=document.createElement("button");b.type="button";b.className="day";
+    b.innerHTML='<span class="w">'+W[i]+'</span><span class="d">'+(+k.split("-")[2])+"</span>";
+    b.setAttribute("aria-pressed",WAday==k?"true":"false");if(k>WA.today)b.disabled=true;
+    b.onclick=function(){WAday=k;waRender()};box.appendChild(b)})(waShift(WK,i),i)}
+}
 function waCls(inc){if(inc==null)return"";var p=Math.round(inc*100);return p>=11?"wa-r":(p>=9?"wa-y":"wa-g")}
 function waRender(){
-  var days=WA.days||{},rep=days[WAday]||{};
-  document.getElementById("wa-label").textContent=waFmt(WAday);
+  var rep=waRep();
+  waBar();
   var T=["mat","vesp","noc"],tot={req:0,rr:0,asi:0,aus:[0,0,0],a:[0,0,0],vac:0,any:false,haveReq:false},html="";
   var pt={mat:{a:0,d:0,s:false},vesp:{a:0,d:0,s:false},noc:{a:0,d:0,s:false},part:{a:0,d:0,s:false}};
   function cell(v){return v==null?'<span class="empty">—</span>':v}
@@ -351,10 +377,9 @@ function waRender(){
   names.forEach(function(n){var x=pt[n[0]];if(okT&&x.s){var i2=(x.d-x.a)/tot.rr;ph+="<tr><td>"+n[1]+"</td><td>"+pc(x.a/tot.rr)+"</td><td class=\""+waCls(i2)+"\">"+pc(i2)+"</td></tr>"}else ph+="<tr><td>"+n[1]+"</td><td><span class=\"empty\">—</span></td><td><span class=\"empty\">—</span></td></tr>"});
   ph+="<tr><td><b>TOTAL</b></td><td><b>"+(okT?pc(tot.asi/tot.rr):"—")+"</b></td><td class=\""+waCls(incT)+"\"><b>"+(okT?pc(incT):"—")+"</b></td></tr>";
   document.getElementById("wa-pond").innerHTML=ph;
-  var n=document.getElementById("wa-note"),msgs=(WA.msgs||{})[WAday];
-  n.textContent=tot.any?("Total y ponderado calculados solo con los clientes que ya reportaron."+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):"Aún no hay reportes de supervisoras para este día.";
+  var n=document.getElementById("wa-note"),msgs=WAday=="week"?null:(WA.msgs||{})[WAday];
+  n.textContent=tot.any?("Total y ponderado calculados solo con los clientes que ya reportaron."+(WAday=="week"?" Semana completa = promedio diario de los días con reporte.":"")+""+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):(WAday=="week"?"Aún no hay reportes de supervisoras esta semana.":"Aún no hay reportes de supervisoras para este día.");
   n.style.display=n.textContent?"block":"none";
-  document.getElementById("wa-next").disabled=WAday>=WA.today;
   document.getElementById("wa-upd").textContent=WA.updated?"Última actualización: "+WA.updated+".":"";
 }
 function showTab(w){
@@ -363,9 +388,10 @@ function showTab(w){
 }
 document.getElementById("tab-nomi").onclick=function(){showTab("nomi")};
 document.getElementById("tab-wa").onclick=function(){showTab("wa")};
-document.getElementById("wa-prev").onclick=function(){WAday=waShift(WAday,-1);waRender()};
-document.getElementById("wa-next").onclick=function(){if(WAday<WA.today){WAday=waShift(WAday,1);waRender()}};
-fetch("wa.json?v="+Date.now()).then(function(r){return r.json()}).then(function(w){WA=w;WAday=w.today;waRender()}).catch(function(){});
+document.getElementById("wa-wprev").onclick=function(){WK=waShift(WK,-7);if(WAday!="week")WAday=waShift(WAday,-7);waRender()};
+document.getElementById("wa-wnext").onclick=function(){if(waShift(WK,7)>WA.today)return;WK=waShift(WK,7);if(WAday!="week")WAday=waShift(WAday,7)>WA.today?WA.today:waShift(WAday,7);waRender()};
+document.getElementById("wa-wall").onclick=function(){WAday="week";waRender()};
+fetch("wa.json?v="+Date.now()).then(function(r){return r.json()}).then(function(w){WA=w;WAday=w.today;WK=waMon(w.today);waRender()}).catch(function(){});
 </script>
 </body>
 </html>
