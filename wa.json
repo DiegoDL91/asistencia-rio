@@ -9,18 +9,6 @@
    "vac": 5
   },
   {
-   "id": "UPS1",
-   "name": "UPS 1",
-   "req": null,
-   "vac": null
-  },
-  {
-   "id": "UPS2",
-   "name": "UPS 2",
-   "req": null,
-   "vac": null
-  },
-  {
    "id": "DEV",
    "name": "Devoluciones",
    "req": null,
@@ -29,6 +17,18 @@
   {
    "id": "PART",
    "name": "Particularidades",
+   "req": null,
+   "vac": null
+  },
+  {
+   "id": "UPS1",
+   "name": "UPS 1",
+   "req": null,
+   "vac": null
+  },
+  {
+   "id": "UPS2",
+   "name": "UPS 2",
    "req": null,
    "vac": null
   }
