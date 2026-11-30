@@ -179,9 +179,9 @@ footer{color:var(--mute);font-size:.78rem}
   <h2>Cómo se calcula</h2>
   <ul>
     <li>Los datos salen de los mensajes que las supervisoras envían por WhatsApp (por ejemplo «Asistencia Matutino! 31 de 34»): primer número = asistentes, segundo = plantilla del turno reportado.</li>
-    <li>El total es ponderado: total de asistentes ÷ plantilla requerida total de los clientes que ya reportaron.</li>
+    <li>El total es ponderado de 0 a 100 %: suma de asistentes (con tope de la plantilla de cada cliente) ÷ plantilla requerida total de los clientes que ya reportaron.</li>
     <li>Semáforo del nivel de servicio: verde desde 92 % (incumplimiento de 8 % o menos), amarillo entre 90 % y 91 % (incumplimiento de 9 % a 10 %) y rojo desde 89 % hacia abajo (incumplimiento de 11 % o más). Más asistentes que plantilla también es verde.</li>
-    <li>Ausentes del turno = plantilla del turno − asistentes. Total faltas = plantilla requerida − total de asistentes. Nivel de servicio = total de asistentes ÷ plantilla requerida.</li>
+    <li>Ausentes del turno = plantilla del turno − asistentes. Total faltas = plantilla requerida − total de asistentes. Nivel de servicio = asistentes ÷ plantilla requerida, con tope de 100 % por cliente (si hay más asistentes que plantilla cuenta 100 %).</li>
     <li>Este apartado es independiente de Nomilinea; los dos pueden no coincidir.</li>
   </ul>
 </section>
@@ -348,7 +348,7 @@ function waCls(inc){if(inc==null)return"";var p=Math.round(inc*100);return p>=11
 function waRender(){
   var rep=waRep();
   waBar();
-  var T=["mat","vesp","noc"],tot={req:0,rr:0,asi:0,aus:[0,0,0],a:[0,0,0],vac:0,any:false,haveReq:false},html="";
+  var T=["mat","vesp","noc"],tot={req:0,rr:0,eff:0,asi:0,aus:[0,0,0],a:[0,0,0],vac:0,any:false,haveReq:false},html="";
   var pt={mat:{a:0,d:0,s:false},vesp:{a:0,d:0,s:false},noc:{a:0,d:0,s:false},part:{a:0,d:0,s:false}};
   function cell(v){return v==null?'<span class="empty">—</span>':v}
   function pc(x){return Math.round(x*100)+"%"}
@@ -358,15 +358,15 @@ function waRender(){
     var req=c.req,vac=(r.vac!=null?r.vac:null);
     if(req!=null){tot.req+=req;tot.haveReq=true}
     if(vac!=null){tot.vac+=vac;tot.vacAny=true}
-    if(got){tot.asi+=sum;tot.any=true;if(req!=null)tot.rr+=req}
+    if(got){tot.asi+=sum;tot.any=true;if(req!=null){tot.rr+=req;tot.eff+=Math.min(sum,req)}}
     var falt=(got&&req!=null)?Math.max(req-sum,0):null,ok=got&&req;
-    var inc=ok?(req-sum)/req:null;
-    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(falt)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(sum/req):null)+"</td><td>"+cell(vac)+"</td></tr>";
+    var inc=ok?(req-Math.min(sum,req))/req:null;
+    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(falt)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(Math.min(sum,req)/req):null)+"</td><td>"+cell(vac)+"</td></tr>";
   });
   document.getElementById("wa-rows").innerHTML=html;
-  var okT=tot.haveReq&&tot.any&&tot.rr,incT=okT?(tot.rr-tot.asi)/tot.rr:null;
+  var okT=tot.haveReq&&tot.any&&tot.rr,incT=okT?(tot.rr-tot.eff)/tot.rr:null;
   var f=okT?Math.max(tot.rr-tot.asi,0):null;
-  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.asi/tot.rr):null)+"</td><td>"+cell(tot.vacAny?tot.vac:null)+"</td></tr>";
+  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.eff/tot.rr):null)+"</td><td>"+cell(tot.vacAny?tot.vac:null)+"</td></tr>";
   var n=document.getElementById("wa-note"),msgs=WAday=="week"?null:(WA.msgs||{})[WAday];
   n.textContent=tot.any?("Total y ponderado calculados solo con los clientes que ya reportaron."+(WAday=="week"?" Semana completa = promedio diario de los días con reporte.":"")+""+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):(WAday=="week"?"Aún no hay reportes de supervisoras esta semana.":"Aún no hay reportes de supervisoras para este día.");
   n.style.display=n.textContent?"block":"none";
