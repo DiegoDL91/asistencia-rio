@@ -328,8 +328,8 @@ function waRep(){
   if(WAday!="week")return days[WAday]||{};
   var out={},cnt={};
   for(var i=0;i<7;i++){var k=waShift(WK,i),r=days[k];if(!r)continue;
-    Object.keys(r).forEach(function(c){Object.keys(r[c]).forEach(function(t){var e=r[c][t];out[c]=out[c]||{};cnt[c]=cnt[c]||{};var o=out[c][t]=out[c][t]||{asi:0,de:0};o.asi+=e.asi;o.de+=e.de;cnt[c][t]=(cnt[c][t]||0)+1})})}
-  Object.keys(out).forEach(function(c){Object.keys(out[c]).forEach(function(t){var n=cnt[c][t];out[c][t].asi=Math.round(out[c][t].asi/n);out[c][t].de=Math.round(out[c][t].de/n)})});
+    Object.keys(r).forEach(function(c){Object.keys(r[c]).forEach(function(t){var e=r[c][t];if(t=="vac"){out[c]=out[c]||{};out[c].vac=e;return}out[c]=out[c]||{};cnt[c]=cnt[c]||{};var o=out[c][t]=out[c][t]||{asi:0,de:0};o.asi+=e.asi;o.de+=e.de;cnt[c][t]=(cnt[c][t]||0)+1})})}
+  Object.keys(out).forEach(function(c){Object.keys(out[c]).forEach(function(t){if(t=="vac")return;var n=cnt[c][t];out[c][t].asi=Math.round(out[c][t].asi/n);out[c][t].de=Math.round(out[c][t].de/n)})});
   return out}
 function waBar(){
   var M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],W=["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"];
@@ -355,9 +355,9 @@ function waRender(){
   WA.clients.forEach(function(c){
     var r=rep[c.id]||{},asi=[null,null,null],aus=[null,null,null],sum=0,got=false;
     T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=Math.max(e.de-e.asi,0);sum+=e.asi;got=true;tot.a[i]+=e.asi;tot.aus[i]+=aus[i];var k=c.id=="PART"?"part":t;pt[k].a+=e.asi;pt[k].d+=e.de;pt[k].s=true}});
-    var req=c.req,vac=c.vac;
+    var req=c.req,vac=(r.vac!=null?r.vac:null);
     if(req!=null){tot.req+=req;tot.haveReq=true}
-    if(vac!=null)tot.vac+=vac;
+    if(vac!=null){tot.vac+=vac;tot.vacAny=true}
     if(got){tot.asi+=sum;tot.any=true;if(req!=null)tot.rr+=req}
     var falt=(got&&req!=null)?Math.max(req-sum,0):null,ok=got&&req;
     var inc=ok?(req-sum)/req:null;
@@ -366,7 +366,7 @@ function waRender(){
   document.getElementById("wa-rows").innerHTML=html;
   var okT=tot.haveReq&&tot.any&&tot.rr,incT=okT?(tot.rr-tot.asi)/tot.rr:null;
   var f=okT?Math.max(tot.rr-tot.asi,0):null;
-  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.asi/tot.rr):null)+"</td><td>"+cell(tot.vac||null)+"</td></tr>";
+  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.asi/tot.rr):null)+"</td><td>"+cell(tot.vacAny?tot.vac:null)+"</td></tr>";
   var n=document.getElementById("wa-note"),msgs=WAday=="week"?null:(WA.msgs||{})[WAday];
   n.textContent=tot.any?("Total y ponderado calculados solo con los clientes que ya reportaron."+(WAday=="week"?" Semana completa = promedio diario de los días con reporte.":"")+""+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):(WAday=="week"?"Aún no hay reportes de supervisoras esta semana.":"Aún no hay reportes de supervisoras para este día.");
   n.style.display=n.textContent?"block":"none";
