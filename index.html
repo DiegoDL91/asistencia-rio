@@ -166,10 +166,10 @@ footer{color:var(--mute);font-size:.78rem}
 <section>
   <h2>Cobertura por cliente</h2>
   <div class="scroll"><table class="watbl">
-    <thead><tr><th>Cliente</th><th>Plantilla requerida</th><th>Asist. Mat.</th><th>Asist. Vesp.</th><th>Asist. Noc.</th><th>Aus. Mat.</th><th>Aus. Vesp.</th><th>Aus. Noc.</th><th>Total asistentes</th><th>Total faltas</th><th>Nivel de servicio</th><th>Incumplimiento</th><th>Vacantes</th></tr></thead>
+    <thead><tr><th>Cliente</th><th>Plantilla requerida</th><th>Asist. Mat.</th><th>Asist. Vesp.</th><th>Asist. Noc.</th><th>Aus. Mat.</th><th>Aus. Vesp.</th><th>Aus. Noc.</th><th>Total asistentes</th><th>Total faltas</th><th>Nivel de servicio</th><th>Vacantes</th></tr></thead>
     <tbody id="wa-rows"></tbody><tfoot id="wa-foot"></tfoot>
   </table></div>
-  <div class="legend wa-leg"><span class="lg-g">Incumplimiento ≤ 8 %</span><span class="lg-y">9 % – 10 %</span><span class="lg-r">≥ 11 %</span></div>
+  <div class="legend wa-leg"><span class="lg-g">Nivel de servicio ≥ 92 %</span><span class="lg-y">90 % – 91 %</span><span class="lg-r">≤ 89 %</span></div>
   <div class="note" id="wa-note" style="display:block"></div>
 </section>
 <section>
@@ -184,7 +184,7 @@ footer{color:var(--mute);font-size:.78rem}
   <ul>
     <li>Los datos salen de los mensajes que las supervisoras envían por WhatsApp (por ejemplo «Asistencia Matutino! 31 de 34»): primer número = asistentes, segundo = plantilla del turno reportado.</li>
     <li>Ponderado: cada turno se mide contra la plantilla requerida total. Meta ponderada = asistentes del turno ÷ plantilla total; incumplido ponderado = (plantilla del turno − asistentes) ÷ plantilla total. El total es el nivel de servicio general.</li>
-    <li>Semáforo del incumplimiento (faltas ÷ plantilla): verde hasta 8 %, amarillo de 9 a 10 %, rojo desde 11 %. Un valor negativo (más asistentes que plantilla) es verde.</li>
+    <li>Semáforo del nivel de servicio: verde desde 92 % (incumplimiento de 8 % o menos), amarillo entre 90 % y 91 % (incumplimiento de 9 % a 10 %) y rojo desde 89 % hacia abajo (incumplimiento de 11 % o más). Más asistentes que plantilla también es verde.</li>
     <li>Ausentes del turno = plantilla del turno − asistentes. Total faltas = plantilla requerida − total de asistentes. Nivel de servicio = total de asistentes ÷ plantilla requerida.</li>
     <li>Este apartado es independiente de Nomilinea; los dos pueden no coincidir.</li>
   </ul>
