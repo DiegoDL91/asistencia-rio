@@ -91,6 +91,8 @@ footer{color:var(--mute);font-size:.78rem}
 .watbl{min-width:980px}.watbl tfoot td{font-weight:600;background:var(--soft)}
 .watbl .empty{color:var(--idle)}
 [hidden]{display:none!important}
+.wa-g{background:#92d050;color:#000}.wa-y{background:#ffff00;color:#000}.wa-r{background:#ff0000;color:#000}
+.wa-leg span{--c:#999}.lg-g::before{background:#92d050!important}.lg-y::before{background:#ffff00!important;outline:1px solid #ccc}.lg-r::before{background:#ff0000!important}
 </style>
 </head>
 <body>
@@ -164,15 +166,25 @@ footer{color:var(--mute);font-size:.78rem}
 <section>
   <h2>Cobertura por cliente</h2>
   <div class="scroll"><table class="watbl">
-    <thead><tr><th>Cliente</th><th>Plantilla requerida</th><th>Asist. Mat.</th><th>Asist. Vesp.</th><th>Asist. Noc.</th><th>Aus. Mat.</th><th>Aus. Vesp.</th><th>Aus. Noc.</th><th>Total asistentes</th><th>Total faltas</th><th>Nivel de servicio</th><th>Vacantes</th></tr></thead>
+    <thead><tr><th>Cliente</th><th>Plantilla requerida</th><th>Asist. Mat.</th><th>Asist. Vesp.</th><th>Asist. Noc.</th><th>Aus. Mat.</th><th>Aus. Vesp.</th><th>Aus. Noc.</th><th>Total asistentes</th><th>Total faltas</th><th>Nivel de servicio</th><th>Incumplimiento</th><th>Vacantes</th></tr></thead>
     <tbody id="wa-rows"></tbody><tfoot id="wa-foot"></tfoot>
   </table></div>
+  <div class="legend wa-leg"><span class="lg-g">Incumplimiento ≤ 8 %</span><span class="lg-y">9 % – 10 %</span><span class="lg-r">≥ 11 %</span></div>
   <div class="note" id="wa-note" style="display:block"></div>
+</section>
+<section>
+  <h2>Ponderado por turno</h2>
+  <div class="scroll"><table class="watbl" style="min-width:520px;max-width:760px">
+    <thead><tr><th>Turno</th><th>Meta ponderada</th><th>Incumplido ponderado</th></tr></thead>
+    <tbody id="wa-pond"></tbody>
+  </table></div>
 </section>
 <section>
   <h2>Cómo se calcula</h2>
   <ul>
     <li>Los datos salen de los mensajes que las supervisoras envían por WhatsApp (por ejemplo «Asistencia Matutino! 31 de 34»): primer número = asistentes, segundo = plantilla del turno reportado.</li>
+    <li>Ponderado: cada turno se mide contra la plantilla requerida total. Meta ponderada = asistentes del turno ÷ plantilla total; incumplido ponderado = (plantilla del turno − asistentes) ÷ plantilla total. El total es el nivel de servicio general.</li>
+    <li>Semáforo del incumplimiento (faltas ÷ plantilla): verde hasta 8 %, amarillo de 9 a 10 %, rojo desde 11 %. Un valor negativo (más asistentes que plantilla) es verde.</li>
     <li>Ausentes del turno = plantilla del turno − asistentes. Total faltas = plantilla requerida − total de asistentes. Nivel de servicio = total de asistentes ÷ plantilla requerida.</li>
     <li>Este apartado es independiente de Nomilinea; los dos pueden no coincidir.</li>
   </ul>
@@ -312,26 +324,35 @@ fetch("data.json?v="+Date.now()).then(function(r){return r.json()}).then(start).
 var WA=null,WAday=null;
 function waFmt(iso){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);var n=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return n[d.getDay()]+" "+d.getDate()+" de "+m[d.getMonth()]+" de "+d.getFullYear()}
 function waShift(iso,k){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]+k);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function waCls(inc){if(inc==null)return"";var p=Math.round(inc*100);return p>=11?"wa-r":(p>=9?"wa-y":"wa-g")}
 function waRender(){
   var days=WA.days||{},rep=days[WAday]||{};
   document.getElementById("wa-label").textContent=waFmt(WAday);
-  var T=["mat","vesp","noc"],tot={req:0,asi:0,aus:[0,0,0],a:[0,0,0],vac:0,any:false,haveReq:false},html="";
+  var T=["mat","vesp","noc"],tot={req:0,rr:0,asi:0,aus:[0,0,0],a:[0,0,0],vac:0,any:false,haveReq:false},html="";
+  var pt={mat:{a:0,d:0,s:false},vesp:{a:0,d:0,s:false},noc:{a:0,d:0,s:false},part:{a:0,d:0,s:false}};
   function cell(v){return v==null?'<span class="empty">—</span>':v}
+  function pc(x){return Math.round(x*100)+"%"}
   WA.clients.forEach(function(c){
     var r=rep[c.id]||{},asi=[null,null,null],aus=[null,null,null],sum=0,got=false;
-    T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=Math.max(e.de-e.asi,0);sum+=e.asi;got=true;tot.a[i]+=e.asi;tot.aus[i]+=aus[i]}});
+    T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=Math.max(e.de-e.asi,0);sum+=e.asi;got=true;tot.a[i]+=e.asi;tot.aus[i]+=aus[i];var k=c.id=="PART"?"part":t;pt[k].a+=e.asi;pt[k].d+=e.de;pt[k].s=true}});
     var req=c.req,vac=c.vac;
     if(req!=null){tot.req+=req;tot.haveReq=true}
     if(vac!=null)tot.vac+=vac;
-    if(got){tot.asi+=sum;tot.any=true}
-    var falt=(got&&req!=null)?Math.max(req-sum,0):null,pct=(got&&req)?Math.round(sum/req*100)+"%":null;
-    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(falt)+"</td><td>"+cell(pct)+"</td><td>"+cell(vac)+"</td></tr>";
+    if(got){tot.asi+=sum;tot.any=true;if(req!=null)tot.rr+=req}
+    var falt=(got&&req!=null)?Math.max(req-sum,0):null,ok=got&&req;
+    var inc=ok?(req-sum)/req:null;
+    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(falt)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(sum/req):null)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(inc):null)+"</td><td>"+cell(vac)+"</td></tr>";
   });
   document.getElementById("wa-rows").innerHTML=html;
-  var f=tot.haveReq&&tot.any?Math.max(tot.req-tot.asi,0):null,pc=(tot.haveReq&&tot.any&&tot.req)?Math.round(tot.asi/tot.req*100)+"%":null;
-  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td>"+cell(pc)+"</td><td>"+cell(tot.vac||null)+"</td></tr>";
+  var okT=tot.haveReq&&tot.any&&tot.rr,incT=okT?(tot.rr-tot.asi)/tot.rr:null;
+  var f=okT?Math.max(tot.rr-tot.asi,0):null;
+  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.asi/tot.rr):null)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(incT):null)+"</td><td>"+cell(tot.vac||null)+"</td></tr>";
+  var names=[["mat","Matutino"],["vesp","Vespertino"],["noc","Nocturno"],["part","Matutino Particular"]],ph="";
+  names.forEach(function(n){var x=pt[n[0]];if(okT&&x.s){var i2=(x.d-x.a)/tot.rr;ph+="<tr><td>"+n[1]+"</td><td>"+pc(x.a/tot.rr)+"</td><td class=\""+waCls(i2)+"\">"+pc(i2)+"</td></tr>"}else ph+="<tr><td>"+n[1]+"</td><td><span class=\"empty\">—</span></td><td><span class=\"empty\">—</span></td></tr>"});
+  ph+="<tr><td><b>TOTAL</b></td><td><b>"+(okT?pc(tot.asi/tot.rr):"—")+"</b></td><td class=\""+waCls(incT)+"\"><b>"+(okT?pc(incT):"—")+"</b></td></tr>";
+  document.getElementById("wa-pond").innerHTML=ph;
   var n=document.getElementById("wa-note"),msgs=(WA.msgs||{})[WAday];
-  n.textContent=tot.any?(msgs&&msgs.length?"Mensajes recibidos: "+msgs.join(" · "):""):"Aún no hay reportes de supervisoras para este día.";
+  n.textContent=tot.any?("Total y ponderado calculados solo con los clientes que ya reportaron."+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):"Aún no hay reportes de supervisoras para este día.";
   n.style.display=n.textContent?"block":"none";
   document.getElementById("wa-next").disabled=WAday>=WA.today;
   document.getElementById("wa-upd").textContent=WA.updated?"Última actualización: "+WA.updated+".":"";
