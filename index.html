@@ -133,7 +133,7 @@ footer{color:var(--mute);font-size:.78rem}
 <section>
   <h2 id="t-title">Por turno</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Turno</th><th>Plantilla requerida</th><th>Presentes</th><th>Tarde</th><th>Faltas</th><th>Aún no inicia</th><th>Vacantes</th><th>Avance</th></tr></thead>
+    <thead><tr><th>Turno</th><th>Plantilla</th><th>Presentes</th><th>Tarde</th><th>Faltas</th><th>Aún no inicia</th><th>Avance</th></tr></thead>
     <tbody id="rows"></tbody><tfoot id="foot"></tfoot>
   </table></div>
   <div class="legend"><span style="--c:var(--blue)">Presentes</span><span style="--c:var(--bad)">Faltas</span><span style="--c:var(--idle)">Aún no inicia</span></div>
@@ -270,24 +270,22 @@ function render(){
   var unit=S.day=="week"?"registros día-persona":"personas";
   el("tiles").innerHTML=[["Presentes",tot.ok],["Llegaron tarde (incluidos)",tot.late],["Faltas",tot.miss],["Turno aún no inicia",tot.pend]].map(function(t){return'<div class="tile"><div class="n">'+t[1]+'</div><div class="l">'+t[0]+"</div></div>"}).join("");
   el("t-title").textContent="Por turno ("+tot.pl+" "+unit+")";
-  var h="",TR=0,TV=0;
-  var REQ=function(t,real){var r=(S.day==D.cut.day&&D.req&&D.req[t]!=null)?D.req[t]:real;return r};
+  var h="";
   GROUPS.forEach(function(g){
-    var GR=0,GV=0;
     var gq=rs.filter(function(r){return r.c==g.c});if(!gq.length)return;
-    if(h)h+='<tr class="gap"><td colspan="8"></td></tr>';
-    h+='<tr class="grp"><td colspan="8">'+CN[g.c]+"</td></tr>";
+    if(h)h+='<tr class="gap"><td colspan="7"></td></tr>';
+    h+='<tr class="grp"><td colspan="7">'+CN[g.c]+"</td></tr>";
     g.t.forEach(function(t){
       var q=rs.filter(function(r){return r.t==t});if(!q.length)return;
       var n=function(k){return q.filter(function(r){return r.k==k}).length};
-      var ok=n("ok")+n("late"),ms=n("miss"),pe=n("pend"),pl=q.length,rq=REQ(t,pl),vc=Math.max(rq-pl,0);GR+=rq;GV+=vc;
-      h+="<tr><td>"+TN[t]+"</td><td>"+rq+"</td><td>"+ok+"</td><td>"+n("late")+"</td><td>"+ms+"</td><td>"+pe+"</td><td>"+vc+"</td><td><div class='bar' role='img' aria-label='"+ok+" presentes, "+ms+" sin registro, "+pe+" aún no inicia'><i style='width:"+ok/pl*100+"%;background:var(--blue)'></i><i style='width:"+ms/pl*100+"%;background:var(--bad)'></i><i style='width:"+pe/pl*100+"%;background:var(--idle)'></i></div></td></tr>";
+      var ok=n("ok")+n("late"),ms=n("miss"),pe=n("pend"),pl=q.length;
+      h+="<tr><td>"+TN[t]+"</td><td>"+pl+"</td><td>"+ok+"</td><td>"+n("late")+"</td><td>"+ms+"</td><td>"+pe+"</td><td><div class='bar' role='img' aria-label='"+ok+" presentes, "+ms+" sin registro, "+pe+" aún no inicia'><i style='width:"+ok/pl*100+"%;background:var(--blue)'></i><i style='width:"+ms/pl*100+"%;background:var(--bad)'></i><i style='width:"+pe/pl*100+"%;background:var(--idle)'></i></div></td></tr>";
     });
     var m=function(k){return gq.filter(function(r){return r.k==k}).length};
-    h+='<tr class="sub"><td>Subtotal '+(g.c=="P"?"PRH":"UPS")+"</td><td>"+GR+"</td><td>"+(m("ok")+m("late"))+"</td><td>"+m("late")+"</td><td>"+m("miss")+"</td><td>"+m("pend")+"</td><td>"+GV+"</td><td></td></tr>";TR+=GR;TV+=GV;
+    h+='<tr class="sub"><td>Subtotal '+(g.c=="P"?"PRH":"UPS")+"</td><td>"+gq.length+"</td><td>"+(m("ok")+m("late"))+"</td><td>"+m("late")+"</td><td>"+m("miss")+"</td><td>"+m("pend")+"</td><td></td></tr>";
   });
-  el("rows").innerHTML=h||'<tr><td colspan="8" class="empty">Sin datos para esta combinación.</td></tr>';
-  el("foot").innerHTML="<tr><td>TOTAL</td><td>"+TR+"</td><td>"+tot.ok+"</td><td>"+tot.late+"</td><td>"+tot.miss+"</td><td>"+tot.pend+"</td><td>"+TV+"</td><td></td></tr>";
+  el("rows").innerHTML=h||'<tr><td colspan="7" class="empty">Sin datos para esta combinación.</td></tr>';
+  el("foot").innerHTML="<tr><td>TOTAL</td><td>"+tot.pl+"</td><td>"+tot.ok+"</td><td>"+tot.late+"</td><td>"+tot.miss+"</td><td>"+tot.pend+"</td><td></td></tr>";
   el("miss").innerHTML=pills(rs.filter(function(r){return r.k=="miss"}),"bad",false);
   el("late").innerHTML=pills(rs.filter(function(r){return r.k=="late"}),"pink",true);
   var nt=[];
