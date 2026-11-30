@@ -175,17 +175,10 @@ footer{color:var(--mute);font-size:.78rem}
   <div class="note" id="wa-note" style="display:block"></div>
 </section>
 <section>
-  <h2>Ponderado por turno</h2>
-  <div class="scroll"><table class="watbl" style="min-width:520px;max-width:760px">
-    <thead><tr><th>Turno</th><th>Meta ponderada</th><th>Incumplido ponderado</th></tr></thead>
-    <tbody id="wa-pond"></tbody>
-  </table></div>
-</section>
-<section>
   <h2>Cómo se calcula</h2>
   <ul>
     <li>Los datos salen de los mensajes que las supervisoras envían por WhatsApp (por ejemplo «Asistencia Matutino! 31 de 34»): primer número = asistentes, segundo = plantilla del turno reportado.</li>
-    <li>Ponderado: cada turno se mide contra la plantilla requerida total. Meta ponderada = asistentes del turno ÷ plantilla total; incumplido ponderado = (plantilla del turno − asistentes) ÷ plantilla total. El total es el nivel de servicio general.</li>
+    <li>El total es ponderado: total de asistentes ÷ plantilla requerida total de los clientes que ya reportaron.</li>
     <li>Semáforo del nivel de servicio: verde desde 92 % (incumplimiento de 8 % o menos), amarillo entre 90 % y 91 % (incumplimiento de 9 % a 10 %) y rojo desde 89 % hacia abajo (incumplimiento de 11 % o más). Más asistentes que plantilla también es verde.</li>
     <li>Ausentes del turno = plantilla del turno − asistentes. Total faltas = plantilla requerida − total de asistentes. Nivel de servicio = total de asistentes ÷ plantilla requerida.</li>
     <li>Este apartado es independiente de Nomilinea; los dos pueden no coincidir.</li>
@@ -373,10 +366,6 @@ function waRender(){
   var okT=tot.haveReq&&tot.any&&tot.rr,incT=okT?(tot.rr-tot.asi)/tot.rr:null;
   var f=okT?Math.max(tot.rr-tot.asi,0):null;
   document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.asi/tot.rr):null)+"</td><td>"+cell(tot.vac||null)+"</td></tr>";
-  var names=[["mat","Matutino"],["vesp","Vespertino"],["noc","Nocturno"],["part","Matutino Particular"]],ph="";
-  names.forEach(function(n){var x=pt[n[0]];if(okT&&x.s){var i2=(x.d-x.a)/tot.rr;ph+="<tr><td>"+n[1]+"</td><td>"+pc(x.a/tot.rr)+"</td><td class=\""+waCls(i2)+"\">"+pc(i2)+"</td></tr>"}else ph+="<tr><td>"+n[1]+"</td><td><span class=\"empty\">—</span></td><td><span class=\"empty\">—</span></td></tr>"});
-  ph+="<tr><td><b>TOTAL</b></td><td><b>"+(okT?pc(tot.asi/tot.rr):"—")+"</b></td><td class=\""+waCls(incT)+"\"><b>"+(okT?pc(incT):"—")+"</b></td></tr>";
-  document.getElementById("wa-pond").innerHTML=ph;
   var n=document.getElementById("wa-note"),msgs=WAday=="week"?null:(WA.msgs||{})[WAday];
   n.textContent=tot.any?("Total y ponderado calculados solo con los clientes que ya reportaron."+(WAday=="week"?" Semana completa = promedio diario de los días con reporte.":"")+""+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):(WAday=="week"?"Aún no hay reportes de supervisoras esta semana.":"Aún no hay reportes de supervisoras para este día.");
   n.style.display=n.textContent?"block":"none";
