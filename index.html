@@ -331,7 +331,7 @@ function waRep(){
   if(WAday!="week")return days[WAday]||{};
   var out={},cnt={};
   for(var i=0;i<7;i++){var k=waShift(WK,i),r=days[k];if(!r)continue;
-    Object.keys(r).forEach(function(c){Object.keys(r[c]).forEach(function(t){var e=r[c][t];if(t=="vac"){out[c]=out[c]||{};out[c].vac=e;return}out[c]=out[c]||{};cnt[c]=cnt[c]||{};var o=out[c][t]=out[c][t]||{asi:0,de:0};o.asi+=e.asi;o.de+=e.de;cnt[c][t]=(cnt[c][t]||0)+1})})}
+    Object.keys(r).forEach(function(c){Object.keys(r[c]).forEach(function(t){var e=r[c][t];if(t=="vac"){out[c]=out[c]||{};out[c].vac=e;return}out[c]=out[c]||{};cnt[c]=cnt[c]||{};var o=out[c][t]=out[c][t]||{asi:0,de:0};o.asi+=e.asi;o.de+=e.de;if(e.vac!=null)o.vac=e.vac;cnt[c][t]=(cnt[c][t]||0)+1})})}
   Object.keys(out).forEach(function(c){Object.keys(out[c]).forEach(function(t){if(t=="vac")return;var n=cnt[c][t];out[c][t].asi=Math.round(out[c][t].asi/n);out[c][t].de=Math.round(out[c][t].de/n)})});
   return out}
 function waBar(){
@@ -356,9 +356,9 @@ function waRender(){
   function cell(v){return v==null?'<span class="empty">—</span>':v}
   function pc(x){return Math.round(x*100)+"%"}
   WA.clients.forEach(function(c){
-    var r=rep[c.id]||{},asi=[null,null,null],aus=[null,null,null],sum=0,got=false,den=0,eff=0,fal=0;
-    T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=Math.max(e.de-e.asi,0);sum+=e.asi;den+=e.de;eff+=Math.min(e.asi,e.de);fal+=aus[i];got=true;tot.a[i]+=e.asi;tot.aus[i]+=aus[i];var k=c.id=="PART"?"part":t;pt[k].a+=e.asi;pt[k].d+=e.de;pt[k].s=true}});
-    var req=c.req,vac=(r.vac!=null?r.vac:null);
+    var r=rep[c.id]||{},asi=[null,null,null],aus=[null,null,null],sum=0,got=false,den=0,eff=0,fal=0,vsum=null;
+    T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=Math.max(e.de-e.asi,0);sum+=e.asi;den+=e.de;eff+=Math.min(e.asi,e.de);fal+=aus[i];got=true;if(e.vac!=null)vsum=(vsum||0)+e.vac;tot.a[i]+=e.asi;tot.aus[i]+=aus[i];var k=c.id=="PART"?"part":t;pt[k].a+=e.asi;pt[k].d+=e.de;pt[k].s=true}});
+    var req=c.req,vac=(vsum!=null?vsum:(r.vac!=null?r.vac:null));
     if(req!=null){tot.req+=req;tot.haveReq=true}
     if(vac!=null){tot.vac+=vac;tot.vacAny=true}
     if(got){tot.asi+=sum;tot.any=true;tot.rr+=den;tot.eff+=eff;tot.fal+=fal}
