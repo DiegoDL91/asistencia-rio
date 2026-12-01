@@ -1,5 +1,5 @@
 {
- "updated": "mar 1 de dic, 2:30 p.m.",
+ "updated": "mar 1 de dic, 2:32 p.m.",
  "today": "2026-12-01",
  "clients": [
   {
@@ -64,8 +64,9 @@
    },
    "UPS2": {
     "mat": {
-     "asi": 5,
-     "de": 8
+     "asi": 4,
+     "de": 6,
+     "vac": 1
     },
     "vesp": {
      "asi": 3,
@@ -119,7 +120,7 @@
  },
  "msgs": {
   "2026-11-30": [
-   "Lunes 30: PRH (matutino 24 de 34, vespertino 8 de 12, nocturno 35 de 48), Devoluciones (7 de 9) y Particularidades (6 de 10) tomados de las listas firmadas. UPS sigue tomado de Nomilinea (10:38 p.m.) mientras llegan sus listas."
+   "Lunes 30: PRH (matutino 24 de 34, vespertino 8 de 12, nocturno 35 de 48), Devoluciones (7 de 9), Particularidades (6 de 10) y UPS 2 (matutino 4 de 6 con 1 vacante, vespertino 3 de 3) tomados de las listas firmadas. UPS 1 sigue tomado de Nomilinea (10:38 p.m.) mientras llega su lista."
   ],
   "2026-12-01": [
    "Matutino cerrado. PRH 31 de 34 (3 faltas); Particularidades 9 de 10; Devoluciones 7 de 9 (se descuentan 2 prestados que cuentan en Particularidades); UPS 1: 8 de 8 en labores; UPS 2: 6 asistencias, 0 faltas, 1 vacante. Vespertino y nocturno aún sin lista.",
