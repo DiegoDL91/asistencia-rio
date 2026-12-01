@@ -1,5 +1,5 @@
 {
- "updated": "mar 1 de dic, 1:27 p.m.",
+ "updated": "mar 1 de dic, 2:15 p.m.",
  "today": "2026-12-01",
  "clients": [
   {
@@ -40,8 +40,8 @@
      "de": 12
     },
     "noc": {
-     "asi": 25,
-     "de": 44
+     "asi": 35,
+     "de": 48
     }
    },
    "PART": {
@@ -118,7 +118,8 @@
  },
  "msgs": {
   "2026-11-30": [
-   "Datos tomados de Nomilinea a las 10:38 p.m. (no de mensajes de WhatsApp)."
+   "Datos tomados de Nomilinea a las 10:38 p.m. (no de mensajes de WhatsApp).",
+   "Nocturno PRH corregido con las listas firmadas del lunes 30 (35 asistentes de 48 en la hoja, 13 faltas; la lista dice «Recibo 36 personas» contando a la supervisora). Los demás turnos del lunes siguen tomados de Nomilinea."
   ],
   "2026-12-01": [
    "Matutino cerrado. PRH 31 de 34 (3 faltas); Particularidades 9 de 10; Devoluciones 7 de 9 (se descuentan 2 prestados que cuentan en Particularidades); UPS 1: 8 de 8 en labores; UPS 2: 6 asistencias, 0 faltas, 1 vacante. Vespertino y nocturno aún sin lista.",
