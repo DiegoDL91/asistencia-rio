@@ -111,7 +111,8 @@
     },
     "vesp": {
      "asi": 3,
-     "de": 3
+     "de": 3,
+     "vac": 0
     }
    }
   }
@@ -124,7 +125,8 @@
    "Matutino cerrado. PRH 31 de 34 (3 faltas); Particularidades 9 de 10; Devoluciones 7 de 9 (se descuentan 2 prestados que cuentan en Particularidades); UPS 1: 8 de 8 en labores; UPS 2: 6 asistencias, 0 faltas, 1 vacante. Vespertino y nocturno aún sin lista.",
    "UPS 2 vespertino (turno de las 11): 3 asistencias, 0 faltas (Ernesto, 11:10).",
    "PRH vespertino (Carmen, 13:17): 11 asistencias, 1 falta.",
-   "PRH vespertino: 3 vacantes (dato de Diego; el mensaje de vacantes aún no llega al grupo)."
+   "PRH vespertino: 3 vacantes (dato de Diego; el mensaje de vacantes aún no llega al grupo).",
+   "UPS 2 vespertino: 0 vacantes (Yoliz, 11:20)."
   ]
  }
 }
