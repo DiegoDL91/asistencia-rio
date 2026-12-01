@@ -169,7 +169,7 @@ footer{color:var(--mute);font-size:.78rem}
 <section>
   <h2>Cobertura por cliente</h2>
   <div class="scroll"><table class="watbl">
-    <thead><tr><th>Cliente</th><th>Plantilla requerida</th><th>Asist. Mat.</th><th>Asist. Vesp.</th><th>Asist. Noc.</th><th>Aus. Mat.</th><th>Aus. Vesp.</th><th>Aus. Noc.</th><th>Total asistentes</th><th>Total faltas</th><th>Nivel de servicio</th><th>Vacantes</th></tr></thead>
+    <thead><tr><th>Cliente</th><th>Plantilla requerida</th><th>Asist. Mat.</th><th>Asist. Vesp.</th><th>Asist. Noc.</th><th>Aus. Mat.</th><th>Aus. Vesp.</th><th>Aus. Noc.</th><th>Total asistentes</th><th>Total faltas</th><th>Vacantes</th><th>Nivel de servicio</th></tr></thead>
     <tbody id="wa-rows"></tbody><tfoot id="wa-foot"></tfoot>
   </table></div>
   <div class="legend wa-leg"><span class="lg-g">Nivel de servicio ≥ 92 %</span><span class="lg-y">90 % – 91 %</span><span class="lg-r">≤ 89 %</span></div>
@@ -363,12 +363,12 @@ function waRender(){
     if(vac!=null){tot.vac+=vac;tot.vacAny=true}
     if(got){tot.asi+=sum;tot.any=true;tot.rr+=den;tot.eff+=eff;tot.fal+=fal}
     var ok=got&&den,inc=ok?(den-eff)/den:null;
-    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(got?fal:null)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(eff/den):null)+"</td><td>"+cell(vac)+"</td></tr>";
+    html+="<tr><td><b>"+c.name+"</b></td><td>"+cell(req)+"</td>"+asi.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+aus.map(function(v){return"<td>"+cell(v)+"</td>"}).join("")+"<td>"+cell(got?sum:null)+"</td><td>"+cell(got?fal:null)+"</td><td>"+cell(vac)+"</td><td class=\""+waCls(inc)+"\">"+cell(ok?pc(eff/den):null)+"</td></tr>";
   });
   document.getElementById("wa-rows").innerHTML=html;
   var okT=tot.any&&tot.rr,incT=okT?(tot.rr-tot.eff)/tot.rr:null;
   var f=tot.any?tot.fal:null;
-  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.eff/tot.rr):null)+"</td><td>"+cell(tot.vacAny?tot.vac:null)+"</td></tr>";
+  document.getElementById("wa-foot").innerHTML="<tr><td>TOTAL</td><td>"+cell(tot.haveReq?tot.req:null)+"</td>"+tot.a.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+tot.aus.map(function(v){return"<td>"+cell(tot.any&&v?v:null)+"</td>"}).join("")+"<td>"+cell(tot.any?tot.asi:null)+"</td><td>"+cell(f)+"</td><td>"+cell(tot.vacAny?tot.vac:null)+"</td><td class=\""+waCls(incT)+"\">"+cell(okT?pc(tot.eff/tot.rr):null)+"</td></tr>";
   var n=document.getElementById("wa-note"),msgs=WAday=="week"?null:(WA.msgs||{})[WAday];
   n.textContent=tot.any?("Total y nivel de servicio calculados solo con los turnos que ya reportaron."+(WAday=="week"?" Semana completa = promedio diario de los días con reporte.":"")+""+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):(WAday=="week"?"Aún no hay reportes de supervisoras esta semana.":"Aún no hay reportes de supervisoras para este día.");
   n.style.display=n.textContent?"block":"none";
