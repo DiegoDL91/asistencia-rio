@@ -1,6 +1,6 @@
 {
- "updated": "mar 1 de dic, 2:32 p.m.",
- "today": "2026-12-01",
+ "updated": "mié 2 de dic, 9:51 a.m.",
+ "today": "2026-12-02",
  "clients": [
   {
    "id": "PRH",
@@ -116,6 +116,21 @@
      "vac": 0
     }
    }
+  },
+  "2026-12-02": {
+   "UPS1": {
+    "mat": {
+     "asi": 7,
+     "de": 8
+    }
+   },
+   "UPS2": {
+    "mat": {
+     "asi": 5,
+     "de": 6,
+     "vac": 1
+    }
+   }
   }
  },
  "msgs": {
@@ -128,6 +143,9 @@
    "PRH vespertino (Carmen, 13:17): 11 asistencias, 1 falta.",
    "PRH vespertino: 3 vacantes (dato de Diego; el mensaje de vacantes aún no llega al grupo).",
    "UPS 2 vespertino: 0 vacantes (Yoliz, 11:20)."
+  ],
+  "2026-12-02": [
+   "UPS 1 matutino (Damián, 8:19): 7 asistencias, 1 falta. UPS 2 matutino (Ernesto, 8:16): 5 asistencias, 1 a cuenta de vacaciones (cuenta como ausente) y 1 vacante. El turno mixto de UPS 2 (11:00) aún no reporta: 1 ya llegó y 2 llegan a las 11."
   ]
  }
 }
