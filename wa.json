@@ -1,5 +1,5 @@
 {
- "updated": "mié 2 de dic, 1:25 p.m.",
+ "updated": "mié 2 de dic, 1:23 p.m.",
  "today": "2026-12-02",
  "clients": [
   {
@@ -159,7 +159,8 @@
     },
     "vesp": {
      "asi": 11,
-     "de": 12
+     "de": 12,
+     "vac": 3
     }
    },
    "DEV": {
@@ -184,7 +185,7 @@
   ],
   "2026-12-02": [
    "UPS 1 matutino (Damián, 8:19): 7 asistencias, 1 falta. UPS 2 matutino (Ernesto, 8:16): 5 asistencias, 1 a cuenta de vacaciones (cuenta como ausente) y 1 vacante. UPS 2 turno mixto (vespertino, Ernesto 11:27): 2 asistencias a las 11:00 (incluye el nuevo ingreso Adán) más 1 que ya estaba: 3 de 3, 0 faltas. Yoliz reportó 6 vacantes (11:32). La plantilla requerida de UPS 2 sube a 17 desde hoy. Particularidades matutino (Yezenia, 8:18): 7 personas en total, 1 falta, 1 permiso y 1 vacaciones (permiso y vacaciones cuentan como ausentes). PRH matutino (Yezenia, 8:21): en la hoja el bloque de Recibo no trae su total escrito, por eso el mensaje dice 23; contando sus 4 personas con hora de entrada son 27, y la persona con cambio de turno solo por hoy se cuenta como presente en matutino: 28 de 33 (4 faltas y 1 permiso como ausentes; la baja no cuenta). Devoluciones matutino (Yezenia, 8:21): 9 personas en total y 2 faltas (11 nombres en la hoja).",
-   "PRH vespertino (Carmen, 13:20): hoja con 11 asistencias (Recibo 1, Surtido 4 + 6) y 1 falta (María Guadalupe Rico Ortega, anotada como «cambio de turno»); 11 de 12. Vacantes pendientes."
+   "PRH vespertino (Carmen, 13:20): hoja con 11 asistencias (Recibo 1, Surtido 4 + 6) y 1 falta (María Guadalupe Rico Ortega, anotada como «cambio de turno»); 11 de 12. Vacantes: 3."
   ]
  }
 }
