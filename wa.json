@@ -1,5 +1,5 @@
 {
- "updated": "mié 2 de dic, 9:54 a.m.",
+ "updated": "mié 2 de dic, 9:56 a.m.",
  "today": "2026-12-02",
  "clients": [
   {
@@ -134,6 +134,12 @@
      "asi": 1,
      "de": 1
     }
+   },
+   "PART": {
+    "mat": {
+     "asi": 7,
+     "de": 10
+    }
    }
   }
  },
@@ -149,7 +155,7 @@
    "UPS 2 vespertino: 0 vacantes (Yoliz, 11:20)."
   ],
   "2026-12-02": [
-   "UPS 1 matutino (Damián, 8:19): 7 asistencias, 1 falta. UPS 2 matutino (Ernesto, 8:16): 5 asistencias, 1 a cuenta de vacaciones (cuenta como ausente) y 1 vacante. UPS 2 turno mixto (vespertino, 11:00): 1 asistencia hasta ahora; los otros 2 llegan a las 11 y se sumarán con su lista."
+   "UPS 1 matutino (Damián, 8:19): 7 asistencias, 1 falta. UPS 2 matutino (Ernesto, 8:16): 5 asistencias, 1 a cuenta de vacaciones (cuenta como ausente) y 1 vacante. UPS 2 turno mixto (vespertino, 11:00): 1 asistencia hasta ahora; los otros 2 llegan a las 11 y se sumarán con su lista. Particularidades matutino (Yezenia, 8:18): 7 personas en total, 1 falta, 1 permiso y 1 vacaciones (permiso y vacaciones cuentan como ausentes)."
   ]
  }
 }
