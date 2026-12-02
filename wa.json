@@ -1,5 +1,5 @@
 {
- "updated": "mié 2 de dic, 10:40 a.m.",
+ "updated": "mié 2 de dic, 11:32 a.m.",
  "today": "2026-12-02",
  "clients": [
   {
@@ -86,8 +86,8 @@
      "vac": 3
     },
     "noc": {
-     "asi": 41,
-     "de": 49
+     "asi": 42,
+     "de": 50
     }
    },
    "PART": {
@@ -169,7 +169,7 @@
    "PRH vespertino (Carmen, 13:17): 11 asistencias, 1 falta.",
    "PRH vespertino: 3 vacantes (dato de Diego; el mensaje de vacantes aún no llega al grupo).",
    "UPS 2 vespertino: 0 vacantes (Yoliz, 11:20).",
-   "PRH nocturno (listas firmadas del martes 1, entregadas el miércoles): 41 asistentes de 49 en la hoja, 8 faltas; la lista dice «Recibo 42 personas» contando a la supervisora."
+   "PRH nocturno (listas firmadas del martes 1, entregadas el miércoles): 42 asistentes de 50 contando a Pamela (supervisora) como presente, igual que el mensaje de Arturo (42 asistencias, 7 faltas, 1 incapacidad); las 8 ausencias son 7 faltas y 1 incapacidad."
   ],
   "2026-12-02": [
    "UPS 1 matutino (Damián, 8:19): 7 asistencias, 1 falta. UPS 2 matutino (Ernesto, 8:16): 5 asistencias, 1 a cuenta de vacaciones (cuenta como ausente) y 1 vacante. UPS 2 turno mixto (vespertino, 11:00): 1 asistencia hasta ahora; los otros 2 llegan a las 11 y se sumarán con su lista. Particularidades matutino (Yezenia, 8:18): 7 personas en total, 1 falta, 1 permiso y 1 vacaciones (permiso y vacaciones cuentan como ausentes). PRH matutino (Yezenia, 8:21): en la hoja el bloque de Recibo no trae su total escrito, por eso el mensaje dice 23; contando sus 4 personas con hora de entrada son 27, y la persona con cambio de turno solo por hoy se cuenta como presente en matutino: 28 de 33 (4 faltas y 1 permiso como ausentes; la baja no cuenta). Devoluciones matutino (Yezenia, 8:21): 9 personas en total y 2 faltas (11 nombres en la hoja)."
