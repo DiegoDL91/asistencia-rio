@@ -396,11 +396,21 @@ function waRender(){
   n.textContent=tot.any?("Total y nivel de servicio calculados solo con los turnos que ya reportaron."+(WAday=="week"?" Semana completa = suma de los días con reporte. Vacantes: las del último día reportado.":"")+""+(msgs&&msgs.length?" Mensajes recibidos: "+msgs.join(" · "):"")):(WAday=="week"?"Aún no hay reportes de supervisoras esta semana.":"Aún no hay reportes de supervisoras para este día.");
   n.style.display=n.textContent?"block":"none";
   document.getElementById("wa-upd").textContent=WA.updated?"Última actualización: "+WA.updated+".":"";
+  waHdr();
+}
+function waHdr(){
+  if(!WA||!WA.today||document.getElementById("v-wa").hidden)return;
+  var DS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var p1;
+  if(WAday=="week")p1="Semana completa · reporte de turno";
+  else{var q=WAday.split("-"),dt=new Date(+q[0],+q[1]-1,+q[2]);p1="Día: "+DS[dt.getDay()]+" "+dt.getDate()+" de "+MS[dt.getMonth()]+" de "+dt.getFullYear()}
+  document.getElementById("cut").innerHTML='<span class="pillinfo">'+p1+'</span><span class="pillinfo">Fuente: listas de supervisoras (WhatsApp)</span><span class="pillinfo">Última actualización: '+(WA.updated||"")+'</span>';
 }
 function showTab(w,keep){
   try{if(!keep)history.replaceState(null,"",w=="wa"?"#whatsapp":location.pathname+location.search)}catch(e){}
   document.getElementById("v-nomi").hidden=(w!="nomi");document.getElementById("v-wa").hidden=(w!="wa");
   document.getElementById("tab-nomi").setAttribute("aria-selected",w=="nomi");document.getElementById("tab-wa").setAttribute("aria-selected",w=="wa");
+  if(w=="wa")waHdr();else if(typeof render=="function"&&D&&D.cut)render();
 }
 if(location.hash=="#whatsapp")showTab("wa",true);
 document.getElementById("tab-nomi").onclick=function(){showTab("nomi")};
