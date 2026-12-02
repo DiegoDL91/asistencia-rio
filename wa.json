@@ -1,5 +1,5 @@
 {
- "updated": "mié 2 de dic, 11:32 a.m.",
+ "updated": "mié 2 de dic, 12:05 p.m.",
  "today": "2026-12-02",
  "clients": [
   {
@@ -25,7 +25,13 @@
   {
    "id": "UPS2",
    "name": "UPS 2",
-   "req": 10
+   "req": 10,
+   "reqBy": [
+    [
+     "2026-12-02",
+     17
+    ]
+   ]
   }
  ],
  "days": {
@@ -135,8 +141,9 @@
      "vac": 1
     },
     "vesp": {
-     "asi": 1,
-     "de": 1
+     "asi": 3,
+     "de": 3,
+     "vac": 6
     }
    },
    "PART": {
@@ -172,7 +179,7 @@
    "PRH nocturno (listas firmadas del martes 1, entregadas el miércoles): 42 asistentes de 50 contando a Pamela (supervisora) como presente, igual que el mensaje de Arturo (42 asistencias, 7 faltas, 1 incapacidad); las 8 ausencias son 7 faltas y 1 incapacidad."
   ],
   "2026-12-02": [
-   "UPS 1 matutino (Damián, 8:19): 7 asistencias, 1 falta. UPS 2 matutino (Ernesto, 8:16): 5 asistencias, 1 a cuenta de vacaciones (cuenta como ausente) y 1 vacante. UPS 2 turno mixto (vespertino, 11:00): 1 asistencia hasta ahora; los otros 2 llegan a las 11 y se sumarán con su lista. Particularidades matutino (Yezenia, 8:18): 7 personas en total, 1 falta, 1 permiso y 1 vacaciones (permiso y vacaciones cuentan como ausentes). PRH matutino (Yezenia, 8:21): en la hoja el bloque de Recibo no trae su total escrito, por eso el mensaje dice 23; contando sus 4 personas con hora de entrada son 27, y la persona con cambio de turno solo por hoy se cuenta como presente en matutino: 28 de 33 (4 faltas y 1 permiso como ausentes; la baja no cuenta). Devoluciones matutino (Yezenia, 8:21): 9 personas en total y 2 faltas (11 nombres en la hoja)."
+   "UPS 1 matutino (Damián, 8:19): 7 asistencias, 1 falta. UPS 2 matutino (Ernesto, 8:16): 5 asistencias, 1 a cuenta de vacaciones (cuenta como ausente) y 1 vacante. UPS 2 turno mixto (vespertino, Ernesto 11:27): 2 asistencias a las 11:00 (incluye el nuevo ingreso Adán) más 1 que ya estaba: 3 de 3, 0 faltas. Yoliz reportó 6 vacantes (11:32). La plantilla requerida de UPS 2 sube a 17 desde hoy. Particularidades matutino (Yezenia, 8:18): 7 personas en total, 1 falta, 1 permiso y 1 vacaciones (permiso y vacaciones cuentan como ausentes). PRH matutino (Yezenia, 8:21): en la hoja el bloque de Recibo no trae su total escrito, por eso el mensaje dice 23; contando sus 4 personas con hora de entrada son 27, y la persona con cambio de turno solo por hoy se cuenta como presente en matutino: 28 de 33 (4 faltas y 1 permiso como ausentes; la baja no cuenta). Devoluciones matutino (Yezenia, 8:21): 9 personas en total y 2 faltas (11 nombres en la hoja)."
   ]
  }
 }

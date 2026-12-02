@@ -370,6 +370,7 @@ function waBar(){
     b.setAttribute("aria-pressed",WAday==k?"true":"false");if(k>WA.today)b.disabled=true;
     b.onclick=function(){WAday=k;waRender()};box.appendChild(b)})(waShift(WK,i),i)}
 }
+function waReq(c){var q=c.req;(c.reqBy||[]).forEach(function(e){if(e[0]<=WAday)q=e[1]});return q}
 function waCls(inc){if(inc==null)return"";var p=Math.round(inc*100);return p>=11?"wa-r":(p>=9?"wa-y":"wa-g")}
 function waRender(){
   var rep=waRep();
@@ -381,7 +382,7 @@ function waRender(){
   WA.clients.forEach(function(c){
     var r=rep[c.id]||{},asi=[null,null,null],aus=[null,null,null],sum=0,got=false,den=0,eff=0,fal=0,vsum=null;
     T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=Math.max(e.de-e.asi,0);sum+=e.asi;den+=e.de;eff+=Math.min(e.asi,e.de);fal+=aus[i];got=true;if(e.vac!=null)vsum=(vsum||0)+e.vac;tot.a[i]+=e.asi;tot.aus[i]+=aus[i];var k=c.id=="PART"?"part":t;pt[k].a+=e.asi;pt[k].d+=e.de;pt[k].s=true}});
-    var req=(WAday=="week"?(got?den:null):c.req),vac=(vsum!=null?vsum:(r.vac!=null?r.vac:null));
+    var req=(WAday=="week"?(got?den:null):waReq(c)),vac=(vsum!=null?vsum:(r.vac!=null?r.vac:null));
     if(req!=null){tot.req+=req;tot.haveReq=true}
     if(vac!=null){tot.vac+=vac;tot.vacAny=true}
     if(got){tot.asi+=sum;tot.any=true;tot.rr+=den;tot.eff+=eff;tot.fal+=fal}
