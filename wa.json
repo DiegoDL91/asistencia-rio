@@ -188,6 +188,12 @@
      "asi": 8,
      "de": 8
     }
+   },
+   "PART": {
+    "mat": {
+     "asi": 9,
+     "de": 10
+    }
    }
   }
  },
@@ -209,7 +215,7 @@
    "PRH nocturno (listas firmadas del miércoles 2, entregadas el jueves 3): 44 asistentes de 50 contando a Pamela (supervisora) como presente, igual que el mensaje de Arturo (44 asistencias, 5 faltas, 1 incapacidad, 0 vacantes)."
   ],
   "2026-12-03": [
-   "UPS 2 matutino (Ernesto, 8:11): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:15): 8 asistencias y 0 faltas (6 en la primera hoja y 2 en la segunda)."
+   "UPS 2 matutino (Ernesto, 8:11): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:15): 8 asistencias y 0 faltas (6 en la primera hoja y 2 en la segunda). Particularidades matutino (Marisol, 8:23): 4 personas en el área, 5 con cambio de área (trabajan en otra área y cuentan como presentes) y 1 falta (Eduardo Yael Sánchez Ruiz): 9 de 10."
   ]
  }
 }
