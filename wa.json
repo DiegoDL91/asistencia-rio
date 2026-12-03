@@ -1,5 +1,5 @@
 {
- "updated": "jue 3 de dic, 8:30 a.m.",
+ "updated": "jue 3 de dic, 8:40 a.m.",
  "today": "2026-12-03",
  "clients": [
   {
@@ -194,6 +194,18 @@
      "asi": 9,
      "de": 10
     }
+   },
+   "PRH": {
+    "mat": {
+     "asi": 29,
+     "de": 33
+    }
+   },
+   "DEV": {
+    "mat": {
+     "asi": 9,
+     "de": 11
+    }
    }
   }
  },
@@ -215,7 +227,7 @@
    "PRH nocturno (listas firmadas del miércoles 2, entregadas el jueves 3): 44 asistentes de 50 contando a Pamela (supervisora) como presente, igual que el mensaje de Arturo (44 asistencias, 5 faltas, 1 incapacidad, 0 vacantes)."
   ],
   "2026-12-03": [
-   "UPS 2 matutino (Ernesto, 8:11): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:15): 8 asistencias y 0 faltas (6 en la primera hoja y 2 en la segunda). Particularidades matutino (Marisol, 8:23): 4 personas en el área, 5 con cambio de área (trabajan en otra área y cuentan como presentes) y 1 falta (Eduardo Yael Sánchez Ruiz): 9 de 10."
+   "UPS 2 matutino (Ernesto, 8:11): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:15): 8 asistencias y 0 faltas (6 en la primera hoja y 2 en la segunda). Particularidades matutino (Marisol, 8:23): 4 personas en el área, 5 con cambio de área (trabajan en otra área y cuentan como presentes) y 1 falta (Eduardo Yael Sánchez Ruiz): 9 de 10. PRH matutino (Yezenia, 8:32): 32 personas en total, 4 faltas, 3 prestadas de Particularidades y 1 baja; las 3 prestadas cuentan en Particularidades, así que PRH queda 29 de 33. Devoluciones matutino (Yezenia, 8:33): 9 personas, 1 falta y 1 cita SAT (cuenta como ausente): 9 de 11."
   ]
  }
 }
