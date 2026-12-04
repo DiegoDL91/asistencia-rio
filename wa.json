@@ -1,5 +1,5 @@
 {
- "updated": "vie 4 de dic, 8:32 a.m.",
+ "updated": "vie 4 de dic, 8:34 a.m.",
  "today": "2026-12-04",
  "clients": [
   {
@@ -243,6 +243,13 @@
      "de": 33,
      "vac": 0
     }
+   },
+   "DEV": {
+    "mat": {
+     "asi": 10,
+     "de": 11,
+     "vac": 0
+    }
    }
   }
  },
@@ -268,7 +275,7 @@
    "PRH nocturno (listas firmadas del jueves 3, entregadas el viernes 4; Arturo, 8:09): 42 asistencias, 7 faltas, 1 incapacidad y 0 vacantes: 42 de 50, contando a Pamela (supervisora) como presente igual que el mensaje de Arturo."
   ],
   "2026-12-04": [
-   "UPS 2 matutino (Ernesto, 8:19): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:16): 7 asistencias, 1 vacaciones (cuenta como ausente) y 0 faltas: 7 de 8. PRH matutino (Yezenia, mensaje de Arturo 8:24): 32 asistencias, 1 falta y 0 vacantes: 32 de 33."
+   "UPS 2 matutino (Ernesto, 8:19): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:16): 7 asistencias, 1 vacaciones (cuenta como ausente) y 0 faltas: 7 de 8. PRH matutino (Yezenia, mensaje de Arturo 8:24): 32 asistencias, 1 falta y 0 vacantes: 32 de 33. Devoluciones matutino (Yezenia, mensaje de Arturo 8:25): 10 asistencias, 1 falta y 0 vacantes: 10 de 11."
   ]
  }
 }
