@@ -1,5 +1,5 @@
 {
- "updated": "vie 4 de dic, 8:22 a.m.",
+ "updated": "vie 4 de dic, 8:25 a.m.",
  "today": "2026-12-04",
  "clients": [
   {
@@ -224,10 +224,11 @@
    }
   },
   "2026-12-04": {
-   "UPS1": {
+   "UPS2": {
     "mat": {
-     "asi": 7,
-     "de": 8
+     "asi": 6,
+     "de": 6,
+     "vac": 1
     }
    }
   }
@@ -254,7 +255,7 @@
    "PRH nocturno (listas firmadas del jueves 3, entregadas el viernes 4; Arturo, 8:09): 42 asistencias, 7 faltas, 1 incapacidad y 0 vacantes: 42 de 50, contando a Pamela (supervisora) como presente igual que el mensaje de Arturo."
   ],
   "2026-12-04": [
-   "UPS 1 matutino (Damián, 8:16): 7 asistencias, 1 vacaciones (cuenta como ausente) y 0 faltas: 7 de 8. Vacantes aún sin reportar. Plantilla requerida de UPS 1 corregida a 8."
+   "UPS 2 matutino (Ernesto, 8:19): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy."
   ]
  }
 }
