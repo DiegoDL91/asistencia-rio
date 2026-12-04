@@ -1,5 +1,5 @@
 {
- "updated": "vie 4 de dic, 8:40 a.m.",
+ "updated": "vie 4 de dic, 8:42 a.m.",
  "today": "2026-12-04",
  "clients": [
   {
@@ -250,6 +250,13 @@
      "de": 10,
      "vac": 0
     }
+   },
+   "PART": {
+    "mat": {
+     "asi": 8,
+     "de": 10,
+     "vac": 0
+    }
    }
   }
  },
@@ -275,7 +282,7 @@
    "PRH nocturno (listas firmadas del jueves 3, entregadas el viernes 4; Arturo, 8:09): 42 asistencias, 7 faltas, 1 incapacidad y 0 vacantes: 42 de 50, contando a Pamela (supervisora) como presente igual que el mensaje de Arturo."
   ],
   "2026-12-04": [
-   "UPS 2 matutino (Ernesto, 8:19): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:16): 7 asistencias, 1 vacaciones (cuenta como ausente) y 0 faltas: 7 de 8. PRH matutino (Yezenia, mensaje de Arturo 8:24): 32 asistencias, 1 falta y 0 vacantes: 32 de 33. Devoluciones matutino (Yezenia, mensaje de Arturo 8:25): 10 asistencias, 0 vacantes; la plantilla de Devoluciones es de 10, así que queda 10 de 10 (Yezenia anota además 1 falta, que no cuenta dentro de la plantilla). Criterio de plantilla: se usa la plantilla requerida de cada unidad (UPS 1 = 6, Devoluciones = 10); si hay más personas que la plantilla es sobrepoblación y el nivel es 100%."
+   "UPS 2 matutino (Ernesto, 8:19): 6 asistencias, 0 faltas y 1 vacante, de la lista firmada de hoy. UPS 1 matutino (Damián, 8:16): 7 asistencias, 1 vacaciones (cuenta como ausente) y 0 faltas: 7 de 8. PRH matutino (Yezenia, mensaje de Arturo 8:24): 32 asistencias, 1 falta y 0 vacantes: 32 de 33. Devoluciones matutino (Yezenia, mensaje de Arturo 8:25): 10 asistencias, 0 vacantes; la plantilla de Devoluciones es de 10, así que queda 10 de 10 (Yezenia anota además 1 falta, que no cuenta dentro de la plantilla). Criterio de plantilla: se usa la plantilla requerida de cada unidad (UPS 1 = 6, Devoluciones = 10); si hay más personas que la plantilla es sobrepoblación y el nivel es 100%. Particularidades matutino (Marisol, mensaje de Arturo 8:26): 8 asistencias, 2 faltas y 0 vacantes: 8 de 10."
   ]
  }
 }
