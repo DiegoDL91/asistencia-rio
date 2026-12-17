@@ -1,5 +1,5 @@
 {
- "updated": "jue 17 de dic, 12:20 p.m.",
+ "updated": "jue 17 de dic, 1:20 p.m.",
  "today": "2026-12-17",
  "clients": [
   {
@@ -795,6 +795,12 @@
      "de": 33,
      "vac": 0,
      "fal": 2
+    },
+    "vesp": {
+     "asi": 9,
+     "de": 12,
+     "vac": 3,
+     "fal": 3
     }
    },
    "DEV": {
@@ -925,7 +931,8 @@
    "UPS1 matutino (Damián 08:33): 8 asist, 0 faltas. UPS2 matutino (Ernesto 08:12): 6 asist, 1 vacaciones (Andrick) = falta, 0 faltas reportadas; 6+1=7 plantilla.",
    "Particularidades (Marisol 08:33): 5 cambio de área, 2 faltas, 1 cita médica. Cita médica = permiso (ausencia); resto de la plantilla presente: 7 asist, 3 ausencias.",
    "Matutino PRH (Yezenia vía Arturo 08:57): asist 31, falta 1, vacaciones 1, vacantes 2 (suma 35 vs 33; cargado 31 asist + 2 ausencias). Devoluciones (Yezenia 09:00): 13 asist, 2 faltas, 0 vac (sobrepoblación sobre 10).",
-   "UPS2 mixto (Ernesto 11:16/11:40): 5 asist, 4 vacantes, 1 falta (Brandon Fernando); 5+4+1=10."
+   "UPS2 mixto (Ernesto 11:16/11:40): 5 asist, 4 vacantes, 1 falta (Brandon Fernando); 5+4+1=10.",
+   "PRH vespertino (Carmen 13:15): 12 asist (incluye 3 apoyo → 9 propios), 2 faltas, 1 incapacidad; 9+3=12, vacantes 3."
   ]
  }
 }
