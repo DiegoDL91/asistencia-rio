@@ -1,5 +1,5 @@
 {
- "updated": "vie 18 de dic, 8:40 a.m.",
+ "updated": "vie 18 de dic, 8:36 a.m.",
  "today": "2026-12-18",
  "clients": [
   {
@@ -832,6 +832,14 @@
      "vac": 0,
      "fal": 1
     }
+   },
+   "PART": {
+    "mat": {
+     "asi": 7,
+     "de": 10,
+     "vac": 3,
+     "fal": 0
+    }
    }
   }
  },
@@ -960,7 +968,8 @@
   ],
   "2026-12-18": [
    "UPS1 matutino (Damián 08:14 editado): 7 asist, 1 permiso sin goce (Iván Cuevas) = ausencia, 0 faltas.",
-   "UPS2 matutino (Ernesto 08:15): 6 asist, 1 falta (Jennifer); 6+1=7."
+   "UPS2 matutino (Ernesto 08:15): 6 asist, 1 falta (Jennifer); 6+1=7.",
+   "Particularidades (Marisol 08:29): 7 personas cambio de área (presentes); 10-7 = 3 vacantes (indicado por Diego)."
   ]
  }
 }
