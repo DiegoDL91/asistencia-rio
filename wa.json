@@ -1,5 +1,5 @@
 {
- "updated": "vie 18 de dic, 3:30 p.m.",
+ "updated": "vie 18 de dic, 3:32 p.m.",
  "today": "2026-12-18",
  "clients": [
   {
@@ -860,6 +860,12 @@
      "de": 33,
      "vac": 0,
      "fal": 1
+    },
+    "vesp": {
+     "asi": 11,
+     "de": 12,
+     "vac": 3,
+     "fal": 1
     }
    }
   }
@@ -994,7 +1000,8 @@
    "Devoluciones (Yezenia vía Arturo 09:11): 13 asist, 2 faltas, vacantes 0 (sobrepoblación sobre 10).",
    "Matutino PRH (Yezenia 09:09): 35 asist, 1 cambio de turno (presente en matutino), 1 vacaciones = falta; sobrepoblación sobre 33.",
    "UPS2 mixto (Ernesto 11:15): 5 asist, 4 vacantes, 1 colaborador llegaría (Uriel Rodríguez, aún no llega; no se cuenta como falta todavía).",
-   "Devoluciones CORRECCIÓN (Yezenia vía Arturo, 15:04): por corrección del número de personal del matutino de Devoluciones: asist 14, faltas 1, vacantes 0. Reemplaza 13/2 de las 9:11. Plantilla sin cambios (10)."
+   "Devoluciones CORRECCIÓN (Yezenia vía Arturo, 15:04): por corrección del número de personal del matutino de Devoluciones: asist 14, faltas 1, vacantes 0. Reemplaza 13/2 de las 9:11. Plantilla sin cambios (10).",
+   "PRH vespertino (Carmen 13:22/13:25): 15 asist (incluye 4 apoyo → 11 propios), 0 faltas, 1 vacaciones (Mario Omaet) = ausencia, 1 cambio de turno; 11+1=12, vacantes 3."
   ]
  }
 }
