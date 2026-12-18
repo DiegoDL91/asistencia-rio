@@ -1,5 +1,5 @@
 {
- "updated": "vie 18 de dic, 8:35 a.m.",
+ "updated": "vie 18 de dic, 8:40 a.m.",
  "today": "2026-12-18",
  "clients": [
   {
@@ -824,6 +824,14 @@
      "de": 6,
      "fal": 1
     }
+   },
+   "UPS2": {
+    "mat": {
+     "asi": 6,
+     "de": 7,
+     "vac": 0,
+     "fal": 1
+    }
    }
   }
  },
@@ -951,7 +959,8 @@
    "Nocturno PRH (jue 17 noche, reportado vie 18 07:09): asist 44, vac 0, faltas 4, incapacidad 2, bajas 0. Faltas+incap = 6; 44+6=50 vs plantilla 47 (3 de más, cargado tal cual)."
   ],
   "2026-12-18": [
-   "UPS1 matutino (Damián 08:14 editado): 7 asist, 1 permiso sin goce (Iván Cuevas) = ausencia, 0 faltas."
+   "UPS1 matutino (Damián 08:14 editado): 7 asist, 1 permiso sin goce (Iván Cuevas) = ausencia, 0 faltas.",
+   "UPS2 matutino (Ernesto 08:15): 6 asist, 1 falta (Jennifer); 6+1=7."
   ]
  }
 }
