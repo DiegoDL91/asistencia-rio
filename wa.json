@@ -1,6 +1,6 @@
 {
- "updated": "jue 17 de dic, 1:20 p.m.",
- "today": "2026-12-17",
+ "updated": "vie 18 de dic, 8:35 a.m.",
+ "today": "2026-12-18",
  "clients": [
   {
    "id": "PRH",
@@ -801,6 +801,12 @@
      "de": 12,
      "vac": 3,
      "fal": 3
+    },
+    "noc": {
+     "asi": 44,
+     "de": 47,
+     "vac": 0,
+     "fal": 6
     }
    },
    "DEV": {
@@ -808,6 +814,15 @@
      "asi": 13,
      "de": 10,
      "fal": 2
+    }
+   }
+  },
+  "2026-12-18": {
+   "UPS1": {
+    "mat": {
+     "asi": 7,
+     "de": 6,
+     "fal": 1
     }
    }
   }
@@ -932,7 +947,11 @@
    "Particularidades (Marisol 08:33): 5 cambio de área, 2 faltas, 1 cita médica. Cita médica = permiso (ausencia); resto de la plantilla presente: 7 asist, 3 ausencias.",
    "Matutino PRH (Yezenia vía Arturo 08:57): asist 31, falta 1, vacaciones 1, vacantes 2 (suma 35 vs 33; cargado 31 asist + 2 ausencias). Devoluciones (Yezenia 09:00): 13 asist, 2 faltas, 0 vac (sobrepoblación sobre 10).",
    "UPS2 mixto (Ernesto 11:16/11:40): 5 asist, 4 vacantes, 1 falta (Brandon Fernando); 5+4+1=10.",
-   "PRH vespertino (Carmen 13:15): 12 asist (incluye 3 apoyo → 9 propios), 2 faltas, 1 incapacidad; 9+3=12, vacantes 3."
+   "PRH vespertino (Carmen 13:15): 12 asist (incluye 3 apoyo → 9 propios), 2 faltas, 1 incapacidad; 9+3=12, vacantes 3.",
+   "Nocturno PRH (jue 17 noche, reportado vie 18 07:09): asist 44, vac 0, faltas 4, incapacidad 2, bajas 0. Faltas+incap = 6; 44+6=50 vs plantilla 47 (3 de más, cargado tal cual)."
+  ],
+  "2026-12-18": [
+   "UPS1 matutino (Damián 08:14 editado): 7 asist, 1 permiso sin goce (Iván Cuevas) = ausencia, 0 faltas."
   ]
  }
 }
