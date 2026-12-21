@@ -1,5 +1,5 @@
 {
- "updated": "lun 21 de dic, 1:50 p.m.",
+ "updated": "lun 21 de dic, 3:50 p.m.",
  "today": "2026-12-21",
  "clients": [
   {
@@ -940,6 +940,14 @@
      "de": 10,
      "fal": 2
     }
+   },
+   "PART": {
+    "mat": {
+     "asi": 5,
+     "de": 10,
+     "vac": 2,
+     "fal": 3
+    }
    }
   }
  },
@@ -1087,7 +1095,8 @@
    "PRH vespertino (Yezenia, mensaje de Arturo, editado 13:31): 10 asistencias, 2 faltas, 1 cambio de turno y 3 vacantes: 10 de 12 más 3 vacantes (10 + 2 + 3 = 15). El cambio de turno ya está dentro de esas cuentas."
   ],
   "2026-12-19": [
-   "Sábado. Devoluciones (Yezenia, mensaje de Arturo 8:31): 13 asistencias, 2 faltas y 0 vacantes; la plantilla es 10, sobrepoblación (nivel 100%). PRH matutino (Yezenia, 8:33): 32 asistencias, 0 faltas, 2 vacaciones (cuentan como falta) y 0 vacantes: 32 de 33. PRH vespertino (Yezenia, 8:35): 14 en total, 2 de apoyo (se restan), 0 faltas y 3 vacantes: 12 de 12 más 3 vacantes."
+   "Sábado. Devoluciones (Yezenia, mensaje de Arturo 8:31): 13 asistencias, 2 faltas y 0 vacantes; la plantilla es 10, sobrepoblación (nivel 100%). PRH matutino (Yezenia, 8:33): 32 asistencias, 0 faltas, 2 vacaciones (cuentan como falta) y 0 vacantes: 32 de 33. PRH vespertino (Yezenia, 8:35): 14 en total, 2 de apoyo (se restan), 0 faltas y 3 vacantes: 12 de 12 más 3 vacantes.",
+   "Particularidades matutino del sábado (hoja con fecha 19 dic, reenviada lun 15:36): 5 asistencias, 3 faltas y 2 vacantes: 5 de 10 (5 + 3 + 2 = 10)."
   ]
  }
 }
