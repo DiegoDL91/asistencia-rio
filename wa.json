@@ -1,5 +1,5 @@
 {
- "updated": "lun 21 de dic, 8:30 a.m.",
+ "updated": "lun 21 de dic, 8:45 a.m.",
  "today": "2026-12-21",
  "clients": [
   {
@@ -866,6 +866,12 @@
      "de": 12,
      "vac": 3,
      "fal": 1
+    },
+    "noc": {
+     "asi": 44,
+     "de": 47,
+     "vac": 0,
+     "fal": 6
     }
    }
   },
@@ -883,6 +889,29 @@
      "de": 7,
      "vac": 0,
      "fal": 3
+    }
+   }
+  },
+  "2026-12-19": {
+   "PRH": {
+    "mat": {
+     "asi": 32,
+     "de": 33,
+     "vac": 0,
+     "fal": 2
+    },
+    "vesp": {
+     "asi": 12,
+     "de": 12,
+     "vac": 3,
+     "fal": 0
+    }
+   },
+   "DEV": {
+    "mat": {
+     "asi": 13,
+     "de": 10,
+     "fal": 2
     }
    }
   }
@@ -1018,10 +1047,14 @@
    "Matutino PRH (Yezenia 09:09): 35 asist, 1 cambio de turno (presente en matutino), 1 vacaciones = falta; sobrepoblación sobre 33.",
    "UPS2 mixto (Ernesto 11:15): 5 asist, 4 vacantes, 1 colaborador llegaría (Uriel Rodríguez, aún no llega; no se cuenta como falta todavía).",
    "Devoluciones CORRECCIÓN (Yezenia vía Arturo, 15:04): por corrección del número de personal del matutino de Devoluciones: asist 14, faltas 1, vacantes 0. Reemplaza 13/2 de las 9:11. Plantilla sin cambios (10).",
-   "PRH vespertino (Carmen 13:22/13:25): 15 asist (incluye 4 apoyo → 11 propios), 0 faltas, 1 vacaciones (Mario Omaet) = ausencia, 1 cambio de turno; 11+1=12, vacantes 3."
+   "PRH vespertino (Carmen 13:22/13:25): 15 asist (incluye 4 apoyo → 11 propios), 0 faltas, 1 vacaciones (Mario Omaet) = ausencia, 1 cambio de turno; 11+1=12, vacantes 3.",
+   "PRH nocturno de la noche del vie 18 (Pamela, mensaje de Arturo sáb 8:30): 44 asistencias, 4 faltas, 2 incapacidades y 0 vacantes: 44 de 47 (6 ausentes)."
   ],
   "2026-12-21": [
    "UPS 1 matutino (Damián, 8:16): 8 asistencias y 0 faltas: 8 contra plantilla de 6, sobrepoblación (nivel 100%). UPS 2 matutino (Ernesto, 8:16): 4 asistencias, 3 faltas y 0 vacantes: 4 de 7."
+  ],
+  "2026-12-19": [
+   "Sábado. Devoluciones (Yezenia, mensaje de Arturo 8:31): 13 asistencias, 2 faltas y 0 vacantes; la plantilla es 10, sobrepoblación (nivel 100%). PRH matutino (Yezenia, 8:33): 32 asistencias, 0 faltas, 2 vacaciones (cuentan como falta) y 0 vacantes: 32 de 33. PRH vespertino (Yezenia, 8:35): 14 en total, 2 de apoyo (se restan), 0 faltas y 3 vacantes: 12 de 12 más 3 vacantes."
   ]
  }
 }
