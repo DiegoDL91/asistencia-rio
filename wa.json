@@ -1,5 +1,5 @@
 {
- "updated": "mar 22 de dic, 1:30 p.m.",
+ "updated": "mar 22 de dic, 2:11 p.m.",
  "today": "2026-12-22",
  "clients": [
   {
@@ -993,7 +993,7 @@
      "fal": 2
     },
     "vesp": {
-     "asi": 12,
+     "asi": 10,
      "de": 12,
      "vac": 3,
      "fal": 1
@@ -1162,7 +1162,7 @@
    "UPS 2 turno mixto (Ernesto, 11:07): 6 asistencias, 0 faltas y 4 vacantes: 6 de 10.",
    "Particularidades matutino (hoja reenviada 9:17): 3 asistencias, 4 faltas y 2 vacantes: 3 de 10. Ojo: 3 + 4 + 2 suma 9, una menos que la plantilla de 10. Las 2 personas de apoyo de PRH matutino no se sumaron porque falta confirmar de dónde son.",
    "Devoluciones matutino, corrección (Yezenia, mensaje de Arturo 12:25): 13 asistencias, 2 faltas y 0 vacantes; plantilla 10, sobrepoblación (nivel 100%). Reemplaza el de las 8:47 (12 asistencias y 3 faltas).",
-   "PRH vespertino (Yezenia, 13:27): 12 asistencias y 1 falta; la hoja dice 12 personas en total. No reportó vacantes: se dejaron las 3 de siempre. Ojo: 12 + 1 suma 13, una más que la plantilla de 12."
+   "PRH vespertino (Yezenia, mensaje de Arturo 14:06): 12 en la lista, 1 falta, 2 personas de apoyo (se restan: 12 - 2 = 10) y 3 vacantes: 10 de 12 más 3 vacantes. Suma 14 (10 + 1 + 3), una menos que 15. Reemplaza el reporte de las 13:27."
   ]
  }
 }
