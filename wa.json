@@ -1,6 +1,6 @@
 {
- "updated": "lun 21 de dic, 4:00 p.m.",
- "today": "2026-12-21",
+ "updated": "mar 22 de dic, 9:00 a.m.",
+ "today": "2026-12-22",
  "clients": [
   {
    "id": "PRH",
@@ -916,6 +916,12 @@
      "de": 12,
      "vac": 3,
      "fal": 2
+    },
+    "noc": {
+     "asi": 42,
+     "de": 47,
+     "vac": 0,
+     "fal": 7
     }
    },
    "PART": {
@@ -946,6 +952,38 @@
     "mat": {
      "asi": 13,
      "de": 10,
+     "fal": 2
+    }
+   }
+  },
+  "2026-12-22": {
+   "UPS1": {
+    "mat": {
+     "asi": 8,
+     "de": 6,
+     "fal": 0
+    }
+   },
+   "UPS2": {
+    "mat": {
+     "asi": 7,
+     "de": 7,
+     "vac": 0,
+     "fal": 0
+    }
+   },
+   "DEV": {
+    "mat": {
+     "asi": 12,
+     "de": 10,
+     "fal": 3
+    }
+   },
+   "PRH": {
+    "mat": {
+     "asi": 29,
+     "de": 33,
+     "vac": 2,
      "fal": 2
     }
    }
@@ -1093,10 +1131,14 @@
    "UPS 2 turno mixto (Ernesto, 11:09): 6 asistencias, 0 faltas y 4 vacantes: 6 de 10.",
    "PRH matutino, lista corregida (Yezenia, mensaje de Arturo 12:12): 27 en la lista, 10 faltas, 1 vacaciones (cuenta como falta), 5 personas de apoyo y 0 vacantes. Las 5 de apoyo se restan de la asistencia (27 - 5 = 22): 22 de 33 con 11 faltas. Reemplaza el reporte de las 8:52.",
    "PRH vespertino (Yezenia, mensaje de Arturo, editado 13:31): 10 asistencias, 2 faltas, 1 cambio de turno y 3 vacantes: 10 de 12 más 3 vacantes (10 + 2 + 3 = 15). El cambio de turno ya está dentro de esas cuentas.",
-   "Particularidades matutino (hoja reenviada 15:36): 5 asistencias, 3 faltas y 2 vacantes: 5 de 10. Son las 5 personas de apoyo que trabajaron en PRH matutino y cuentan aquí; en PRH se restaron."
+   "Particularidades matutino (hoja reenviada 15:36): 5 asistencias, 3 faltas y 2 vacantes: 5 de 10. Son las 5 personas de apoyo que trabajaron en PRH matutino y cuentan aquí; en PRH se restaron.",
+   "PRH nocturno de la noche del lunes 21 (mensaje del martes 8:44): 42 asistencias, 5 faltas, 2 incapacidades y 0 vacantes: 42 de 47 (7 ausentes)."
   ],
   "2026-12-19": [
    "Sábado. Devoluciones (Yezenia, mensaje de Arturo 8:31): 13 asistencias, 2 faltas y 0 vacantes; la plantilla es 10, sobrepoblación (nivel 100%). PRH matutino (Yezenia, 8:33): 32 asistencias, 0 faltas, 2 vacaciones (cuentan como falta) y 0 vacantes: 32 de 33. PRH vespertino (Yezenia, 8:35): 14 en total, 2 de apoyo (se restan), 0 faltas y 3 vacantes: 12 de 12 más 3 vacantes."
+  ],
+  "2026-12-22": [
+   "UPS 1 matutino (Damián, 8:12): 8 asistencias, 0 faltas y 0 vacantes; plantilla de 6, sobrepoblación (nivel 100%). UPS 2 matutino (Ernesto, 8:06): 7 asistencias, 0 faltas y 0 vacantes: 7 de 7. PRH matutino (Yezenia, mensaje de Arturo 8:46): 31 en la lista, 2 faltas, 2 bajas (no cuentan), 2 de apoyo (se restan) y 2 vacantes: 29 de 33 (29 + 2 + 2 = 33). Devoluciones (Yezenia, mensaje de Arturo 8:47): 12 asistencias, 3 faltas y 0 vacantes; plantilla 10, sobrepoblación (nivel 100%)."
   ]
  }
 }
