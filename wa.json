@@ -1,6 +1,6 @@
 {
- "updated": "mar 22 de dic, 2:11 p.m.",
- "today": "2026-12-22",
+ "updated": "mié 23 de dic, 8:35 a.m.",
+ "today": "2026-12-23",
  "clients": [
   {
    "id": "PRH",
@@ -997,6 +997,12 @@
      "de": 12,
      "vac": 3,
      "fal": 1
+    },
+    "noc": {
+     "asi": 42,
+     "de": 47,
+     "vac": 0,
+     "fal": 7
     }
    },
    "PART": {
@@ -1005,6 +1011,23 @@
      "de": 10,
      "vac": 2,
      "fal": 4
+    }
+   }
+  },
+  "2026-12-23": {
+   "UPS1": {
+    "mat": {
+     "asi": 7,
+     "de": 6,
+     "fal": 1
+    }
+   },
+   "UPS2": {
+    "mat": {
+     "asi": 7,
+     "de": 7,
+     "vac": 0,
+     "fal": 0
     }
    }
   }
@@ -1162,7 +1185,11 @@
    "UPS 2 turno mixto (Ernesto, 11:07): 6 asistencias, 0 faltas y 4 vacantes: 6 de 10.",
    "Particularidades matutino (hoja reenviada 9:17): 3 asistencias, 4 faltas y 2 vacantes: 3 de 10. Ojo: 3 + 4 + 2 suma 9, una menos que la plantilla de 10. Las 2 personas de apoyo de PRH matutino no se sumaron porque falta confirmar de dónde son.",
    "Devoluciones matutino, corrección (Yezenia, mensaje de Arturo 12:25): 13 asistencias, 2 faltas y 0 vacantes; plantilla 10, sobrepoblación (nivel 100%). Reemplaza el de las 8:47 (12 asistencias y 3 faltas).",
-   "PRH vespertino (Yezenia, mensaje de Arturo 14:06): 12 en la lista, 1 falta, 2 personas de apoyo (se restan: 12 - 2 = 10) y 3 vacantes: 10 de 12 más 3 vacantes. Suma 14 (10 + 1 + 3), una menos que 15. Reemplaza el reporte de las 13:27."
+   "PRH vespertino (Yezenia, mensaje de Arturo 14:06): 12 en la lista, 1 falta, 2 personas de apoyo (se restan: 12 - 2 = 10) y 3 vacantes: 10 de 12 más 3 vacantes. Suma 14 (10 + 1 + 3), una menos que 15. Reemplaza el reporte de las 13:27.",
+   "PRH nocturno de la noche del martes 22 (mensaje del miércoles 8:14): 42 asistencias, 4 faltas, 2 incapacidades, 1 vacaciones y 0 vacantes: 42 de 47 (7 ausentes)."
+  ],
+  "2026-12-23": [
+   "UPS 1 matutino (Damián, 8:15): 7 asistencias, 1 vacaciones (Claudia Ivonne, cuenta como falta) y 0 faltas: 7 asistencias contra plantilla de 6 y 1 falta por vacaciones. UPS 2 matutino (Ernesto, 8:14): 7 asistencias y 0 faltas: 7 de 7."
   ]
  }
 }
