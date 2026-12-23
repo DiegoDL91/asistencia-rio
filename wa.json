@@ -1,5 +1,5 @@
 {
- "updated": "mié 23 de dic, 8:35 a.m.",
+ "updated": "mié 23 de dic, 9:15 a.m.",
  "today": "2026-12-23",
  "clients": [
   {
@@ -10,7 +10,13 @@
   {
    "id": "DEV",
    "name": "Devoluciones",
-   "req": 10
+   "req": 10,
+   "reqBy": [
+    [
+     "2026-12-23",
+     0
+    ]
+   ]
   },
   {
    "id": "PART",
@@ -1029,6 +1035,14 @@
      "vac": 0,
      "fal": 0
     }
+   },
+   "PRH": {
+    "mat": {
+     "asi": 43,
+     "de": 33,
+     "vac": 0,
+     "fal": 1
+    }
    }
   }
  },
@@ -1189,7 +1203,8 @@
    "PRH nocturno de la noche del martes 22 (mensaje del miércoles 8:14): 42 asistencias, 4 faltas, 2 incapacidades, 1 vacaciones y 0 vacantes: 42 de 47 (7 ausentes)."
   ],
   "2026-12-23": [
-   "UPS 1 matutino (Damián, 8:15): 7 asistencias, 1 vacaciones (Claudia Ivonne, cuenta como falta) y 0 faltas: 7 asistencias contra plantilla de 6 y 1 falta por vacaciones. UPS 2 matutino (Ernesto, 8:14): 7 asistencias y 0 faltas: 7 de 7."
+   "UPS 1 matutino (Damián, 8:15): 7 asistencias, 1 vacaciones (Claudia Ivonne, cuenta como falta) y 0 faltas: 7 asistencias contra plantilla de 6 y 1 falta por vacaciones. UPS 2 matutino (Ernesto, 8:14): 7 asistencias y 0 faltas: 7 de 7.",
+   "PRH matutino (Yezenia, mensaje de Arturo, editado 9:03): 43 asistencias, 1 falta, 3 bajas (no cuentan) y 0 vacantes. Desde hoy el proyecto de Devoluciones terminó: su plantilla queda en 0 y su personal se reporta dentro de PRH matutino."
   ]
  }
 }
