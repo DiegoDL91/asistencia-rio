@@ -49,7 +49,7 @@ select{font:inherit;font-size:.9rem;font-weight:400;text-transform:none;letter-s
 #clear{margin-left:auto}
 @media (max-width:700px){.hero-in{padding:28px 16px 56px 20px}.wrap{padding:16px 14px 40px}.logobox img{height:64px}}
 @media (max-width:560px){.wlabel{min-width:0;flex:1}#wall{margin-left:0}.day .d{font-size:1.1rem}select{min-width:130px}}
-.sumtot{margin:16px 0 0;text-align:right;font-size:.95rem;color:var(--ink)}.sumtot b{font-size:1.15rem}
+section.two{display:flex;flex-direction:column}.sumtot{margin:auto 0 0;padding-top:16px;text-align:right;font-size:.95rem;color:var(--ink)}.sumtot b{font-size:1.15rem}
 .chip{font:inherit;font-size:.82rem;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer}
 .chip:hover{border-color:var(--blue)}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -142,8 +142,8 @@ footer{color:var(--mute);font-size:.78rem}
 </section>
 
 <div class="grid2">
-  <section><h2>Faltas</h2><div id="miss"></div></section>
-  <section><h2>Llegaron tarde</h2><div id="late"></div></section>
+  <section class="two"><h2>Faltas</h2><div id="miss" style="display:flex;flex-direction:column;flex:1"></div></section>
+  <section class="two"><h2>Llegaron tarde</h2><div id="late" style="display:flex;flex-direction:column;flex:1"></div></section>
 </div>
 
 <div class="note" id="note"></div>
