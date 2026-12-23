@@ -150,7 +150,7 @@ footer{color:var(--mute);font-size:.78rem}
   <h2>Cómo se cuenta</h2>
   <ul>
     <li>Presente: tiene hora de entrada registrada ese día en Nomilinea. Descanso y días antes de su ingreso no cuentan en la plantilla del día.</li>
-    <li>Tarde: más de 10 minutos de tolerancia después de la hora de entrada: 07:00 (PRH matutino), 08:00 (UPS matutino y Particularidades), 13:00 (PRH vespertino) y 22:00 (PRH nocturno). Es decir, llegar a las 07:11, 08:11, 13:11 o 22:11 ya es retardo. UPS 2 vespertino aún no cuenta retardos.</li>
+    <li>Tarde: más de 10 minutos de tolerancia después de la hora de entrada: 07:00 (PRH matutino), 08:00 (UPS matutino y Particularidades), 13:00 (PRH vespertino) y 22:00 (PRH nocturno). Es decir, llegar a las 07:11, 08:11, 13:11 o 22:11 ya es retardo. Devoluciones entra 07:30 (tarde después de 07:40) y UPS 2 vespertino 11:00 (tarde después de 11:10). Horarios tomados de Nomilinea.</li>
     <li>Los 39 nocturnos de Penguin no aparecen en Control de Asistencia; no se puede confirmar su asistencia desde esa pantalla.</li>
   </ul>
 </section>
@@ -219,7 +219,7 @@ function buildCalendar(){
   D.cols.forEach(function(c){LOADED[c]=1});
 }
 function mins(t){var a=t.split(":");return +a[0]*60+ +a[1]}
-function late(t,h){var m=mins(h);if(t=="MP")return m>7*60+10;if(t=="PA"||t=="MU"||t=="U1")return m>8*60+10;if(t=="VP")return m>13*60+10;if(t=="NO")return m>22*60+10;return false}
+function late(t,h){var m=mins(h);if(t=="MP")return m>7*60+10;if(t=="PA"||t=="MU"||t=="U1")return m>8*60+10;if(t=="DV")return m>7*60+40;if(t=="VU")return m>11*60+10;if(t=="VP")return m>13*60+10;if(t=="NO")return m>22*60+10;return false}
 function classify(p,day){
   var v=p.d[day];
   if(v=="D"||v=="N")return null;
