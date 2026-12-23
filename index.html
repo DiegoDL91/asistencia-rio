@@ -204,6 +204,8 @@ var CN={P:"CEDIS PENGUIN RANDOM HOUSE",U:"CEDIS UPS EL SABINO"};
 var GROUPS=[{c:"P",t:["MP","PA","DV","VP","NO"]},{c:"U",t:["U1","MU","VU"]}];
 var ORDER=["MP","PA","DV","VP","NO","U1","MU","VU"];
 /* Plantillas fijas: solo las cambia Diego. PRH = 89 en total. */
+/* Personas con hora de entrada distinta a la de su turno */
+var ENTRADA={"EDUARDO FLORES FRIAS":"06:00"};
 var DEV_FIN="2026-12-23";
 var PLANT={MP:33,VP:15,NO:47,PA:10,DV:10,U1:6,MU:7,VU:10},PRH_TOTAL=89;
 var D=null,P=[],DAYS=[],WEEKS=[],LOADED={},S={week:null,day:null,center:"*",shift:"*"};
@@ -231,6 +233,7 @@ function classify(p,day){
   if(p.c=="U"&&pd(day).getDay()==6&&(v=="F"||v=="-"))return null; /* UPS descansa los sabados */
   if(v=="F")return"miss";
   if(v=="-")return(day==D.cut.day&&(D.cut.pend||[]).indexOf(p.t)>=0)?"pend":"miss";
+  if(ENTRADA[p.n])return mins(v)>mins(ENTRADA[p.n])+10?"late":"ok";
   return late(p.t,v)?"late":"ok";
 }
 function recs(day){
