@@ -298,8 +298,8 @@ function render(){
   el("t-title").textContent="Por turno ("+(S.day==D.cut.day?TR:tot.pl)+" "+unit+")";
   el("rows").innerHTML=h||'<tr><td colspan="7" class="empty">Sin datos para esta combinación.</td></tr>';
   el("foot").innerHTML="<tr><td>TOTAL</td><td>"+TR+"</td><td>"+tot.ok+"</td><td>"+tot.late+"</td><td>"+tot.miss+"</td><td>"+tot.pend+"</td><td></td></tr>";
-  el("miss").innerHTML=pills(rs.filter(function(r){return r.k=="miss"}),"bad",false)+'<p class="sumtot">Total de faltas: <b>'+tot.miss+'</b> personas</p>';
-  el("late").innerHTML=pills(rs.filter(function(r){return r.k=="late"}),"pink",true)+'<p class="sumtot">Total de llegadas tarde: <b>'+tot.late+'</b> personas</p>';
+  el("miss").innerHTML="<div>"+pills(rs.filter(function(r){return r.k=="miss"}),"bad",false)+"</div>"+'<p class="sumtot">Total de faltas: <b>'+tot.miss+'</b> personas</p>';
+  el("late").innerHTML="<div>"+pills(rs.filter(function(r){return r.k=="late"}),"pink",true)+"</div>"+'<p class="sumtot">Total de llegadas tarde: <b>'+tot.late+'</b> personas</p>';
   var nt=[];
   if(S.day=="week")nt.push("«Tarde» en días anteriores es una estimación y puede salir de más, porque hay horarios mixtos (por ejemplo, entradas a las 08:00 con salida a las 21:00).");
   if(S.day!="week"&&D.notes[S.day])nt.push(D.notes[S.day]);
