@@ -150,7 +150,8 @@ footer{color:var(--mute);font-size:.78rem}
 <section>
   <h2>Cómo se cuenta</h2>
   <ul>
-    <li>Presente: tiene hora de entrada registrada ese día en Nomilinea. Descanso y días antes de su ingreso no cuentan en la plantilla del día.</li>
+    <li>Presente: tiene hora de entrada registrada ese día en Nomilinea. Los días de descanso y los anteriores a su ingreso no cuentan.</li>
+    <li>Plantilla: es la requerida y es fija todos los días. PRH 89 en total, Particularidades 10, UPS 1 6 y UPS 2 17 (matutino 7 y vespertino 10). Devoluciones 10 hasta el 22 de diciembre; desde el 23 su personal se cuenta en Matutino PRH. Presentes y faltas se cuentan persona por persona, así que pueden sumar más o menos que la plantilla.</li>
     <li>Tarde: más de 10 minutos de tolerancia después de la hora de entrada: 07:00 (PRH matutino), 08:00 (UPS matutino y Particularidades), 13:00 (PRH vespertino) y 22:00 (PRH nocturno). Es decir, llegar a las 07:11, 08:11, 13:11 o 22:11 ya es retardo. Devoluciones entra 07:30 (tarde después de 07:40) y UPS 2 vespertino 11:00 (tarde después de 11:10). Horarios tomados de Nomilinea.</li>
     <li>Los 39 nocturnos de Penguin no aparecen en Control de Asistencia; no se puede confirmar su asistencia desde esa pantalla.</li>
   </ul>
@@ -202,6 +203,9 @@ var TN={MP:"Matutino PRH",PA:"Matutino Particularidades",DV:"Matutino Devolucion
 var CN={P:"CEDIS PENGUIN RANDOM HOUSE",U:"CEDIS UPS EL SABINO"};
 var GROUPS=[{c:"P",t:["MP","PA","DV","VP","NO"]},{c:"U",t:["U1","MU","VU"]}];
 var ORDER=["MP","PA","DV","VP","NO","U1","MU","VU"];
+/* Plantillas fijas: solo las cambia Diego. PRH = 89 en total. */
+var DEV_FIN="2026-12-23";
+var PLANT={MP:33,VP:15,NO:47,PA:10,DV:10,U1:6,MU:7,VU:10},PRH_TOTAL=89;
 var D=null,P=[],DAYS=[],WEEKS=[],LOADED={},S={week:null,day:null,center:"*",shift:"*"};
 var MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 var WD=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],WDL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -224,13 +228,14 @@ function late(t,h){var m=mins(h);if(t=="MP")return m>7*60+10;if(t=="PA"||t=="MU"
 function classify(p,day){
   var v=p.d[day];
   if(v=="D"||v=="N")return null;
+  if(p.c=="U"&&pd(day).getDay()==6&&(v=="F"||v=="-"))return null; /* UPS descansa los sabados */
   if(v=="F")return"miss";
   if(v=="-")return(day==D.cut.day&&(D.cut.pend||[]).indexOf(p.t)>=0)?"pend":"miss";
   return late(p.t,v)?"late":"ok";
 }
 function recs(day){
   var out=[];
-  P.forEach(function(p){var c=classify(p,day);if(c)out.push({n:p.n,c:p.c,t:p.t,k:c,h:p.d[day]})});
+  P.forEach(function(p){var c=classify(p,day);if(c)out.push({n:p.n,c:p.c,t:(p.t=="DV"&&day>=DEV_FIN)?"MP":p.t,k:c,h:p.d[day]})});
   D.extra.forEach(function(e){if(e[3].indexOf(day)>=0)out.push({n:e[0],c:e[1],t:e[2],k:"miss",h:"-"})});
   (D.pendNew||[]).forEach(function(e){if(day>=e.from)out.push({n:e.n,c:e.c,t:e.t,k:"pend",h:"-"})});
   if(D.nocDays.indexOf(day)>=0)D.noc.concat(D.nocNew||[]).forEach(function(n){out.push({n:n,c:"P",t:"NO",k:"pend",h:"-"})});else if((D.nocAbs||[]).indexOf(day)>=0)D.noc.forEach(function(n){out.push({n:n,c:"P",t:"NO",k:"miss",h:"-"})});
@@ -276,26 +281,28 @@ function render(){
   else if(S.day=="week"&&days.indexOf(D.cut.day)>=0)p2="El "+dayObj(D.cut.day).l+" tiene corte a las "+D.cut.text;
   else p2="Día completo";
   el("cut").innerHTML='<span class="pillinfo">'+p1+'</span><span class="pillinfo">'+p2+'</span><span class="pillinfo">Última actualización: '+fmtUpd()+'</span>';
-  var unit=S.day=="week"?"registros día-persona":"personas";
   el("tiles").innerHTML=[["Presentes",tot.ok],["Llegaron tarde (incluidos)",tot.late],["Faltas",tot.miss],["Turno aún no inicia",tot.pend]].map(function(t){return'<div class="tile"><div class="n">'+t[1]+'</div><div class="l">'+t[0]+"</div></div>"}).join("");
   
-  var h="",TR=0,TV=0;
-  var REQ=function(t,real){var r=(S.day==D.cut.day&&D.req&&D.req[t]!=null)?D.req[t]:real;return r};
+  var h="",TR=0;
+  /* plantilla del turno: fija por cada dia en que ese turno trabaja */
+  var nd=function(f){return days.filter(function(d){return rs.some(function(r){return r.day==d&&f(r)})}).length};
+  var REQ=function(t){return PLANT[t]*nd(function(r){return r.t==t})};
   GROUPS.forEach(function(g){
-    var GR=0,GV=0;
+    var GR=0;
     var gq=rs.filter(function(r){return r.c==g.c});if(!gq.length)return;
     if(h)h+='<tr class="gap"><td colspan="7"></td></tr>';
     h+='<tr class="grp"><td colspan="7">'+CN[g.c]+"</td></tr>";
     g.t.forEach(function(t){
       var q=rs.filter(function(r){return r.t==t});if(!q.length)return;
       var n=function(k){return q.filter(function(r){return r.k==k}).length};
-      var ok=n("ok")+n("late"),ms=n("miss"),pe=n("pend"),pl=q.length,rq=REQ(t,pl),vc=Math.max(rq-pl,0);GR+=rq;GV+=vc;
+      var ok=n("ok")+n("late"),ms=n("miss"),pe=n("pend"),pl=q.length,rq=REQ(t);if(!(g.c=="P"&&S.shift=="*"&&(t=="MP"||t=="VP"||t=="NO")))GR+=rq;
       h+="<tr><td>"+TN[t]+"</td><td>"+rq+"</td><td>"+ok+"</td><td>"+n("late")+"</td><td>"+ms+"</td><td>"+pe+"</td><td><div class='bar' role='img' aria-label='"+ok+" presentes, "+ms+" sin registro, "+pe+" aún no inicia'><i style='width:"+ok/pl*100+"%;background:var(--blue)'></i><i style='width:"+ms/pl*100+"%;background:var(--bad)'></i><i style='width:"+pe/pl*100+"%;background:var(--idle)'></i></div></td></tr>";
     });
+    if(g.c=="P"&&S.shift=="*")GR+=PRH_TOTAL*nd(function(r){return r.t=="MP"||r.t=="VP"||r.t=="NO"});
     var m=function(k){return gq.filter(function(r){return r.k==k}).length};
-    h+='<tr class="sub"><td>Subtotal '+(g.c=="P"?"PRH":"UPS")+"</td><td>"+GR+"</td><td>"+(m("ok")+m("late"))+"</td><td>"+m("late")+"</td><td>"+m("miss")+"</td><td>"+m("pend")+"</td><td></td></tr>";TR+=GR;TV+=GV;
+    h+='<tr class="sub"><td>Subtotal '+(g.c=="P"?"PRH":"UPS")+"</td><td>"+GR+"</td><td>"+(m("ok")+m("late"))+"</td><td>"+m("late")+"</td><td>"+m("miss")+"</td><td>"+m("pend")+"</td><td></td></tr>";TR+=GR;
   });
-  el("t-title").textContent="Por turno ("+(S.day==D.cut.day?TR:tot.pl)+" "+unit+")";
+  el("t-title").textContent="Por turno ("+(S.day=="week"?"plantilla acumulada ":"plantilla ")+TR+")";
   el("rows").innerHTML=h||'<tr><td colspan="7" class="empty">Sin datos para esta combinación.</td></tr>';
   el("foot").innerHTML="<tr><td>TOTAL</td><td>"+TR+"</td><td>"+tot.ok+"</td><td>"+tot.late+"</td><td>"+tot.miss+"</td><td>"+tot.pend+"</td><td></td></tr>";
   el("miss").innerHTML="<div>"+pills(rs.filter(function(r){return r.k=="miss"}),"bad",false)+"</div>"+'<p class="sumtot">Total de faltas: <b>'+tot.miss+'</b> personas</p>';
