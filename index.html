@@ -49,6 +49,7 @@ select{font:inherit;font-size:.9rem;font-weight:400;text-transform:none;letter-s
 #clear{margin-left:auto}
 @media (max-width:700px){.hero-in{padding:28px 16px 56px 20px}.wrap{padding:16px 14px 40px}.logobox img{height:64px}}
 @media (max-width:560px){.wlabel{min-width:0;flex:1}#wall{margin-left:0}.day .d{font-size:1.1rem}select{min-width:130px}}
+.sumtot{margin:16px 0 0;text-align:right;font-size:.95rem;color:var(--ink)}.sumtot b{font-size:1.15rem}
 .chip{font:inherit;font-size:.82rem;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer}
 .chip:hover{border-color:var(--blue)}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -297,8 +298,8 @@ function render(){
   el("t-title").textContent="Por turno ("+(S.day==D.cut.day?TR:tot.pl)+" "+unit+")";
   el("rows").innerHTML=h||'<tr><td colspan="7" class="empty">Sin datos para esta combinación.</td></tr>';
   el("foot").innerHTML="<tr><td>TOTAL</td><td>"+TR+"</td><td>"+tot.ok+"</td><td>"+tot.late+"</td><td>"+tot.miss+"</td><td>"+tot.pend+"</td><td></td></tr>";
-  el("miss").innerHTML=pills(rs.filter(function(r){return r.k=="miss"}),"bad",false);
-  el("late").innerHTML=pills(rs.filter(function(r){return r.k=="late"}),"pink",true);
+  el("miss").innerHTML=pills(rs.filter(function(r){return r.k=="miss"}),"bad",false)+'<p class="sumtot">Total de faltas: <b>'+tot.miss+'</b> personas</p>';
+  el("late").innerHTML=pills(rs.filter(function(r){return r.k=="late"}),"pink",true)+'<p class="sumtot">Total de llegadas tarde: <b>'+tot.late+'</b> personas</p>';
   var nt=[];
   if(S.day=="week")nt.push("«Tarde» en días anteriores es una estimación y puede salir de más, porque hay horarios mixtos (por ejemplo, entradas a las 08:00 con salida a las 21:00).");
   if(S.day!="week"&&D.notes[S.day])nt.push(D.notes[S.day]);
