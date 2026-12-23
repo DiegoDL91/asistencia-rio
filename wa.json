@@ -1,5 +1,5 @@
 {
- "updated": "mié 23 de dic, 9:10 a.m.",
+ "updated": "mié 23 de dic, 9:13 a.m.",
  "today": "2026-12-23",
  "clients": [
   {
@@ -1038,7 +1038,7 @@
    },
    "PRH": {
     "mat": {
-     "asi": 43,
+     "asi": 42,
      "de": 33,
      "vac": 0,
      "fal": 1
@@ -1212,7 +1212,7 @@
   ],
   "2026-12-23": [
    "UPS 1 matutino (Damián, 8:15): 7 asistencias, 1 vacaciones (Claudia Ivonne, cuenta como falta) y 0 faltas: 7 asistencias contra plantilla de 6 y 1 falta por vacaciones. UPS 2 matutino (Ernesto, 8:14): 7 asistencias y 0 faltas: 7 de 7.",
-   "PRH matutino (Yezenia, mensaje de Arturo, editado 9:03): 43 asistencias, 1 falta, 3 bajas (no cuentan) y 0 vacantes. Desde hoy el proyecto de Devoluciones terminó: su plantilla queda en 0 y su personal se reporta dentro de PRH matutino.",
+   "PRH matutino (Yezenia, mensaje de Arturo, editado 9:03): 42 asistencias, 1 falta, 3 bajas (no cuentan) y 0 vacantes (el mensaje se editó: primero decía 43). Desde hoy el proyecto de Devoluciones terminó: su plantilla queda en 0 y su personal se reporta dentro de PRH matutino.",
    "Particularidades matutino (Yezenia, mensaje de Arturo 9:06): 4 asistencias, 3 faltas, 1 vacaciones (cuenta como falta) y 2 vacantes: 4 de 10 con 4 faltas (4 + 4 + 2 = 10)."
   ]
  }
