@@ -1,6 +1,6 @@
 {
- "updated": "jue 24 de dic, 8:42 a.m.",
- "today": "2026-12-24",
+ "updated": "sáb 26 de dic, 8:08 a.m.",
+ "today": "2026-12-26",
  "clients": [
   {
    "id": "PRH",
@@ -1082,6 +1082,30 @@
      "fal": 1
     }
    }
+  },
+  "2026-12-26": {
+   "PRH": {
+    "mat": {
+     "asi": 33,
+     "de": 33,
+     "vac": 0,
+     "fal": 7
+    },
+    "vesp": {
+     "asi": 9,
+     "de": 12,
+     "vac": 3,
+     "fal": 2
+    }
+   },
+   "PART": {
+    "mat": {
+     "asi": 5,
+     "de": 10,
+     "vac": 4,
+     "fal": 1
+    }
+   }
   }
  },
  "msgs": {
@@ -1249,6 +1273,11 @@
   "2026-12-24": [
    "UPS 1 (Ernesto, 8:30): 4 asistencias, 0 faltas y 2 vacaciones (cuentan como falta): 4 de 6 (4 + 2 = 6).",
    "UPS 2, lista única del día (Ernesto, 8:30): 12 asistencias y 1 falta (Isaías). Hoy el turno mixto entró junto con el matutino, así que se separó por los nombres de la hoja: matutino 7 de 7 y mixto 5 de 10 con 1 falta y 4 vacantes. El mensaje no trae vacantes; se pusieron 4, las mismas de ayer, para completar la plantilla de 17 (12 + 1 + 4)."
+  ],
+  "2026-12-26": [
+   "PRH matutino (Yezenia, mensaje de Arturo 7:58): 33 asistencias, 6 faltas, 1 vacaciones (cuenta como falta) y 0 vacantes: 33 de 33 y 7 faltas.",
+   "PRH vespertino (Yezenia, mensaje de Arturo, editado 8:00): 14 en la lista, 1 falta, 1 vacaciones (cuenta como falta), 3 vacantes y 5 personas de apoyo de Particularidades (se restan: 14 - 5 = 9): 9 de 12 más 3 vacantes.",
+   "Particularidades (Yezenia, mensaje de Arturo 8:02): 5 asistencias, 1 vacaciones (cuenta como falta), 2 bajas (no cuentan) y 4 vacantes: 5 de 10 (5 + 1 + 4 = 10). Las 5 personas apoyaron hoy en PRH y cuentan aquí."
   ]
  }
 }
