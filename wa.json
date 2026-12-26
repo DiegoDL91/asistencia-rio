@@ -1,5 +1,5 @@
 {
- "updated": "sáb 26 de dic, 8:08 a.m.",
+ "updated": "sáb 26 de dic, 8:15 a.m.",
  "today": "2026-12-26",
  "clients": [
   {
@@ -1048,6 +1048,18 @@
      "de": 33,
      "vac": 0,
      "fal": 1
+    },
+    "vesp": {
+     "asi": 11,
+     "de": 12,
+     "vac": 3,
+     "fal": 1
+    },
+    "noc": {
+     "asi": 29,
+     "de": 47,
+     "vac": 0,
+     "fal": 18
     }
    },
    "PART": {
@@ -1268,7 +1280,9 @@
    "UPS 1 matutino (Damián, 8:15): 7 asistencias, 1 vacaciones (Claudia Ivonne, cuenta como falta) y 0 faltas: 7 asistencias contra plantilla de 6 y 1 falta por vacaciones. UPS 2 matutino (Ernesto, 8:14): 7 asistencias y 0 faltas: 7 de 7.",
    "PRH matutino (Yezenia, mensaje de Arturo, editado 9:03): 42 asistencias, 1 falta, 3 bajas (no cuentan) y 0 vacantes (el mensaje se editó: primero decía 43). Desde hoy el proyecto de Devoluciones terminó: su plantilla queda en 0 y su personal se reporta dentro de PRH matutino.",
    "Particularidades matutino (Yezenia, mensaje de Arturo 9:06): 4 asistencias, 3 faltas, 1 vacaciones (cuenta como falta) y 2 vacantes: 4 de 10 con 4 faltas (4 + 4 + 2 = 10).",
-   "UPS 2 turno mixto (Ernesto, 11:15): 6 asistencias, 0 faltas y 4 vacantes: 6 de 10."
+   "UPS 2 turno mixto (Ernesto, 11:15): 6 asistencias, 0 faltas y 4 vacantes: 6 de 10.",
+   "PRH vespertino (Carmen, lista validada 22:10): 15 personas en la hoja. Se restan 5 de apoyo (4 de Particularidades y 1 de PRH matutino) y se suma Carmen, que cubrió el nocturno pero es de vespertino: 11 de 12, 1 falta y 3 vacantes (11 + 1 + 3 = 15). La hoja no trae vacantes; son las 3 fijas de la plantilla.",
+   "PRH nocturno de la noche del miércoles 23 (Carmen, editado 22:31): 30 asistencias, 17 faltas, 1 incapacidad y 1 vacaciones. Carmen cuenta en vespertino (30 - 1 = 29) y una de las faltas ya es baja (no cuenta): 29 de 47 con 18 ausentes (16 faltas, 1 incapacidad y 1 vacaciones)."
   ],
   "2026-12-24": [
    "UPS 1 (Ernesto, 8:30): 4 asistencias, 0 faltas y 2 vacaciones (cuentan como falta): 4 de 6 (4 + 2 = 6).",
