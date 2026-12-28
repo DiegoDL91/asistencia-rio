@@ -1,5 +1,5 @@
 {
- "updated": "lun 28 de dic, 8:30 a.m.",
+ "updated": "lun 28 de dic, 8:48 a.m.",
  "today": "2026-12-28",
  "clients": [
   {
@@ -1144,6 +1144,14 @@
      "vac": 4,
      "fal": 1
     }
+   },
+   "PRH": {
+    "mat": {
+     "asi": 35,
+     "de": 33,
+     "vac": 0,
+     "fal": 2
+    }
    }
   }
  },
@@ -1323,7 +1331,8 @@
   "2026-12-28": [
    "UPS 1 (Ernesto, 8:11): 7 asistencias y 1 falta. La plantilla es de 6: hay sobrepoblación.",
    "UPS 2 matutino (Ernesto, 8:15, y mensaje de Arturo, 8:16): 7 asistencias, 0 faltas y 0 vacantes: 7 de 7.",
-   "Particularidades (Marisol, 8:20): 5 personas en cambio de área (cuentan como asistencia aquí), 1 cita médica (cuenta como falta) y 2 bajas (no cuentan): 5 de 10 con 4 vacantes (5 + 1 + 4 = 10). El mensaje no trae vacantes; son las 4 que se reportaron el sábado."
+   "Particularidades (Marisol, 8:20): 5 personas en cambio de área (cuentan como asistencia aquí), 1 cita médica (cuenta como falta) y 2 bajas (no cuentan): 5 de 10 con 4 vacantes (5 + 1 + 4 = 10). El mensaje no trae vacantes; son las 4 que se reportaron el sábado.",
+   "PRH matutino (lista de Guadalupe, mensaje de Arturo 8:46): 36 asistencias, 2 faltas, 1 cambio de área y 0 vacantes. Se restan 2 personas de Particularidades, que ya cuentan en su área, y se suma la persona de PRH matutino que hoy apoya en vespertino: 36 - 2 + 1 = 35. La plantilla es de 33: hay sobrepoblación."
   ]
  }
 }
