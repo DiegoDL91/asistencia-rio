@@ -259,6 +259,7 @@ function pills(list,color,showH){
   return h;
 }
 function render(){
+  var dvo=document.querySelector('#s-shift option[value="DV"]'),d0=DAYS.filter(function(d){return d.w==S.week})[0];if(dvo&&d0){dvo.hidden=dvo.disabled=d0.k>="2026-12-28";if(dvo.hidden&&S.shift=="DV")S.shift="*"}
   var wk=DAYS.filter(function(d){return d.w==S.week});
   var loaded=wk.filter(function(d){return LOADED[d.k]}).map(function(d){return d.k});
   var days=S.day=="week"?loaded:[S.day];
@@ -356,7 +357,7 @@ function waRep(){
 function waCards(){
   var days=WA.days||{},L=["L","M","M","J","V","S","D"],html="",T={a:0,d:0,eff:0,f:0,v:0,any:false};
   function pc(a,d){return Math.round(a/d*100)}
-  WA.clients.forEach(function(c){
+  waCli().forEach(function(c){
     var a=0,d=0,eff=0,fa=0,vt={},ch="",lb="";
     for(var i=0;i<7;i++){var k=waShift(WK,i),r=(days[k]||{})[c.id],da=0,dd=0,de=0,df=0;
       if(r)["mat","vesp","noc"].forEach(function(t){var e=r[t];if(e){da+=e.asi;dd+=e.de;de+=Math.min(e.asi,e.de);df+=(e.fal!=null?e.fal:e.de-Math.min(e.asi,e.de));if(e.vac!=null)vt[t]=e.vac}});
@@ -381,6 +382,8 @@ function waBar(){
     b.setAttribute("aria-pressed",WAday==k?"true":"false");if(k>WA.today)b.disabled=true;
     b.onclick=function(){WAday=k;waRender()};box.appendChild(b)})(waShift(WK,i),i)}
 }
+/* hasta = primera semana (lunes) en que el cliente ya no aparece */
+function waCli(){return WA.clients.filter(function(c){return !c.hasta||WK<c.hasta})}
 function waReq(c){var q=c.req;(c.reqBy||[]).forEach(function(e){if(e[0]<=WAday)q=e[1]});return q}
 function waCls(inc){if(inc==null)return"";var p=Math.round(inc*100);return p>=11?"wa-r":(p>=9?"wa-y":"wa-g")}
 function waRender(){
@@ -390,7 +393,7 @@ function waRender(){
   var pt={mat:{a:0,d:0,s:false},vesp:{a:0,d:0,s:false},noc:{a:0,d:0,s:false},part:{a:0,d:0,s:false}};
   function cell(v){return v==null?'<span class="empty">—</span>':v}
   function pc(x){return Math.round(x*100)+"%"}
-  WA.clients.forEach(function(c){
+  waCli().forEach(function(c){
     var r=rep[c.id]||{},asi=[null,null,null],aus=[null,null,null],sum=0,got=false,den=0,eff=0,fal=0,vsum=null;
     T.forEach(function(t,i){var e=r[t];if(e){asi[i]=e.asi;aus[i]=(e.fal!=null?e.fal:Math.max(e.de-e.asi,0));sum+=e.asi;den+=e.de;eff+=Math.min(e.asi,e.de);fal+=aus[i];got=true;if(e.vac!=null)vsum=(vsum||0)+e.vac;tot.a[i]+=e.asi;tot.aus[i]+=aus[i];var k=c.id=="PART"?"part":t;pt[k].a+=e.asi;pt[k].d+=e.de;pt[k].s=true}});
     var req=(WAday=="week"?(got?den:null):waReq(c)),vac=(vsum!=null?vsum:(r.vac!=null?r.vac:null));

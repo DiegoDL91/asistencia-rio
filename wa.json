@@ -1,6 +1,6 @@
 {
- "updated": "sáb 26 de dic, 8:15 a.m.",
- "today": "2026-12-26",
+ "updated": "lun 28 de dic, 8:14 a.m.",
+ "today": "2026-12-28",
  "clients": [
   {
    "id": "PRH",
@@ -16,7 +16,8 @@
      "2026-12-23",
      0
     ]
-   ]
+   ],
+   "hasta": "2026-12-28"
   },
   {
    "id": "PART",
@@ -1118,6 +1119,16 @@
      "fal": 1
     }
    }
+  },
+  "2026-12-28": {
+   "UPS1": {
+    "mat": {
+     "asi": 7,
+     "de": 6,
+     "vac": 0,
+     "fal": 1
+    }
+   }
   }
  },
  "msgs": {
@@ -1292,6 +1303,9 @@
    "PRH matutino (Yezenia, mensaje de Arturo 7:58): 33 asistencias, 6 faltas, 1 vacaciones (cuenta como falta) y 0 vacantes: 33 de 33 y 7 faltas.",
    "PRH vespertino (Yezenia, mensaje de Arturo, editado 8:00): 14 en la lista, 1 falta, 1 vacaciones (cuenta como falta), 3 vacantes y 5 personas de apoyo de Particularidades (se restan: 14 - 5 = 9): 9 de 12 más 3 vacantes.",
    "Particularidades (Yezenia, mensaje de Arturo 8:02): 5 asistencias, 1 vacaciones (cuenta como falta), 2 bajas (no cuentan) y 4 vacantes: 5 de 10 (5 + 1 + 4 = 10). Las 5 personas apoyaron hoy en PRH y cuentan aquí."
+  ],
+  "2026-12-28": [
+   "UPS 1 (Ernesto, 8:11): 7 asistencias y 1 falta. La plantilla es de 6: hay sobrepoblación."
   ]
  }
 }
