@@ -1,5 +1,5 @@
 {
- "updated": "lun 28 de dic, 8:17 a.m.",
+ "updated": "lun 28 de dic, 8:30 a.m.",
  "today": "2026-12-28",
  "clients": [
   {
@@ -1136,6 +1136,14 @@
      "vac": 0,
      "fal": 0
     }
+   },
+   "PART": {
+    "mat": {
+     "asi": 5,
+     "de": 10,
+     "vac": 4,
+     "fal": 1
+    }
    }
   }
  },
@@ -1314,7 +1322,8 @@
   ],
   "2026-12-28": [
    "UPS 1 (Ernesto, 8:11): 7 asistencias y 1 falta. La plantilla es de 6: hay sobrepoblación.",
-   "UPS 2 matutino (Ernesto, 8:15, y mensaje de Arturo, 8:16): 7 asistencias, 0 faltas y 0 vacantes: 7 de 7."
+   "UPS 2 matutino (Ernesto, 8:15, y mensaje de Arturo, 8:16): 7 asistencias, 0 faltas y 0 vacantes: 7 de 7.",
+   "Particularidades (Marisol, 8:20): 5 personas en cambio de área (cuentan como asistencia aquí), 1 cita médica (cuenta como falta) y 2 bajas (no cuentan): 5 de 10 con 4 vacantes (5 + 1 + 4 = 10). El mensaje no trae vacantes; son las 4 que se reportaron el sábado."
   ]
  }
 }
