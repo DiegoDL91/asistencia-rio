@@ -1,5 +1,5 @@
 {
- "updated": "mar 29 de dic, 9:43 a.m.",
+ "updated": "mar 29 de dic, 10:13 a.m.",
  "today": "2026-12-29",
  "clients": [
   {
@@ -1196,6 +1196,14 @@
      "vac": 0,
      "fal": 3
     }
+   },
+   "PART": {
+    "mat": {
+     "asi": 6,
+     "de": 10,
+     "vac": 4,
+     "fal": 0
+    }
    }
   }
  },
@@ -1384,7 +1392,8 @@
   "2026-12-29": [
    "UPS 1 (Damián, 8:28, y mensaje de Arturo, 8:32): 8 asistencias, 0 faltas y 0 vacantes. La plantilla es de 6: hay sobrepoblación.",
    "UPS 2 matutino (Ernesto, editado 8:17, y mensaje de Arturo, 8:33): 6 asistencias, 1 falta (Cecilia Montserrat) y 0 vacantes: 6 de 7.",
-   "PRH matutino (lista de Marisol, mensaje de Arturo 9:38): 37 asistencias, 3 faltas y 0 vacantes. La plantilla es de 33: hay sobrepoblación."
+   "PRH matutino (lista de Marisol, mensaje de Arturo 9:38): 37 asistencias, 3 faltas y 0 vacantes. La plantilla es de 33: hay sobrepoblación.",
+   "Particularidades (Arturo, 9:53): 6 asistencias, 0 faltas y 0 vacantes. Se registran 4 vacantes porque la plantilla es de 10 (6 + 0 + 4 = 10), igual que el sábado y el lunes: 6 de 10."
   ]
  }
 }
