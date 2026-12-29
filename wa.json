@@ -1,6 +1,6 @@
 {
- "updated": "lun 28 de dic, 1:21 p.m.",
- "today": "2026-12-28",
+ "updated": "mar 29 de dic, 8:35 a.m.",
+ "today": "2026-12-29",
  "clients": [
   {
    "id": "PRH",
@@ -1165,6 +1165,24 @@
      "fal": 2
     }
    }
+  },
+  "2026-12-29": {
+   "UPS1": {
+    "mat": {
+     "asi": 8,
+     "de": 6,
+     "vac": 0,
+     "fal": 0
+    }
+   },
+   "UPS2": {
+    "mat": {
+     "asi": 6,
+     "de": 7,
+     "vac": 0,
+     "fal": 1
+    }
+   }
   }
  },
  "msgs": {
@@ -1347,6 +1365,10 @@
    "PRH matutino (lista de Guadalupe, mensaje de Arturo 8:46): 36 asistencias, 2 faltas, 1 cambio de área y 0 vacantes. Se restan 2 personas de Particularidades, que ya cuentan en su área, y se suma la persona de PRH matutino que hoy apoya en vespertino: 36 - 2 + 1 = 35. La plantilla es de 33: hay sobrepoblación.",
    "UPS 2 turno mixto (Ernesto, 11:20): 5 asistencias, 1 falta (José Alejandro) y 4 vacantes: 5 de 10 (5 + 1 + 4 = 10).",
    "PRH vespertino (Marisol 13:15, mensaje de Arturo 13:16): 14 personas en la hoja, 1 falta, 1 vacaciones (cuenta como falta), 1 baja (no cuenta) y 4 vacantes. Se restan 5 de apoyo (4 de Particularidades y 1 de PRH matutino), que ya cuentan en su área: 14 - 5 = 9. Quedan 9 + 2 + 4 = 15."
+  ],
+  "2026-12-29": [
+   "UPS 1 (Damián, 8:28, y mensaje de Arturo, 8:32): 8 asistencias, 0 faltas y 0 vacantes. La plantilla es de 6: hay sobrepoblación.",
+   "UPS 2 matutino (Ernesto, editado 8:17, y mensaje de Arturo, 8:33): 6 asistencias, 1 falta (Cecilia Montserrat) y 0 vacantes: 6 de 7."
   ]
  }
 }
