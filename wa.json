@@ -1,5 +1,5 @@
 {
- "updated": "mar 29 de dic, 10:13 a.m.",
+ "updated": "mar 29 de dic, 2:43 p.m.",
  "today": "2026-12-29",
  "clients": [
   {
@@ -1187,14 +1187,26 @@
      "de": 7,
      "vac": 0,
      "fal": 1
+    },
+    "vesp": {
+     "asi": 6,
+     "de": 10,
+     "vac": 4,
+     "fal": 0
     }
    },
    "PRH": {
     "mat": {
-     "asi": 37,
+     "asi": 38,
      "de": 33,
      "vac": 0,
      "fal": 3
+    },
+    "vesp": {
+     "asi": 9,
+     "de": 12,
+     "vac": 4,
+     "fal": 2
     }
    },
    "PART": {
@@ -1392,8 +1404,10 @@
   "2026-12-29": [
    "UPS 1 (Damián, 8:28, y mensaje de Arturo, 8:32): 8 asistencias, 0 faltas y 0 vacantes. La plantilla es de 6: hay sobrepoblación.",
    "UPS 2 matutino (Ernesto, editado 8:17, y mensaje de Arturo, 8:33): 6 asistencias, 1 falta (Cecilia Montserrat) y 0 vacantes: 6 de 7.",
-   "PRH matutino (lista de Marisol, mensaje de Arturo 9:38): 37 asistencias, 3 faltas y 0 vacantes. La plantilla es de 33: hay sobrepoblación.",
-   "Particularidades (Arturo, 9:53): 6 asistencias, 0 faltas y 0 vacantes. Se registran 4 vacantes porque la plantilla es de 10 (6 + 0 + 4 = 10), igual que el sábado y el lunes: 6 de 10."
+   "PRH matutino (lista de Marisol, mensaje de Arturo 9:38): 37 asistencias, 3 faltas y 0 vacantes. Se restan 3 personas de Particularidades, que ya cuentan en su área, y se suman 4 de PRH matutino que hoy apoyan en vespertino: 37 - 3 + 4 = 38. La plantilla es de 33: hay sobrepoblación.",
+   "Particularidades (Arturo, 9:53): 6 asistencias, 0 faltas y 0 vacantes. Se registran 4 vacantes porque la plantilla es de 10 (6 + 0 + 4 = 10), igual que el sábado y el lunes: 6 de 10.",
+   "PRH vespertino (lista de Marisol 13:33, mensaje de Arturo 14:39): 16 personas en la hoja, 1 falta, 1 vacaciones (cuenta como falta) y 4 vacantes. Se restan 7 de apoyo (3 de Particularidades y 4 de PRH matutino), que ya cuentan en su área: 16 - 7 = 9. Quedan 9 + 2 + 4 = 15.",
+   "UPS 2 turno mixto (Ernesto, 9:14): 5 asistencias, 1 por llegar a las 11 y 4 vacantes. En la hoja actualizada ya aparece la persona que faltaba, con entrada a las 11:00: 6 de 10 (6 + 0 + 4 = 10)."
   ]
  }
 }
