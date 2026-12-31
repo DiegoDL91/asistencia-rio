@@ -1,6 +1,6 @@
 {
- "updated": "mié 30 de dic, 10:36 a.m.",
- "today": "2026-12-30",
+ "updated": "jue 31 de dic, 9:37 a.m.",
+ "today": "2026-12-31",
  "clients": [
   {
    "id": "PRH",
@@ -1231,6 +1231,12 @@
      "de": 33,
      "vac": 0,
      "fal": 3
+    },
+    "noc": {
+     "asi": 35,
+     "de": 47,
+     "vac": 0,
+     "fal": 12
     }
    },
    "PART": {
@@ -1261,6 +1267,16 @@
      "de": 10,
      "vac": 4,
      "fal": 0
+    }
+   }
+  },
+  "2026-12-31": {
+   "UPS1": {
+    "mat": {
+     "asi": 5,
+     "de": 6,
+     "vac": 0,
+     "fal": 3
     }
    }
   }
@@ -1461,7 +1477,11 @@
    "UPS 2 matutino (Ernesto, 8:15, y mensaje de Arturo, 8:27): 7 asistencias, 0 faltas y 0 vacantes: 7 de 7.",
    "UPS 2 turno mixto (Ernesto, 8:39, y mensaje de Arturo, 8:40): hoy entraron a las 8:00. 6 asistencias, 0 faltas y 4 vacantes: 6 de 10 (6 + 0 + 4 = 10).",
    "PRH matutino (lista de Marisol, 8:32, y mensaje de Arturo, 8:36): 37 asistencias, 2 faltas, 1 vacaciones (cuenta como falta) y 0 vacantes. Se restan 4 personas de Particularidades, que ya cuentan en su área, y se suman 5 de PRH matutino que hoy apoyan en vespertino: 37 - 4 + 5 = 38. La plantilla es de 33: hay sobrepoblación.",
-   "Particularidades (Arturo, 8:59): 6 asistencias, 0 faltas y 4 vacantes: 6 de 10 (6 + 0 + 4 = 10)."
+   "Particularidades (Arturo, 8:59): 6 asistencias, 0 faltas y 4 vacantes: 6 de 10 (6 + 0 + 4 = 10).",
+   "PRH nocturno de la noche del miércoles 30 (Pamela, mensaje de Arturo del jueves, editado 8:07): 35 asistencias, 8 faltas, 2 vacaciones y 2 incapacidades (cuentan como falta) y 0 vacantes: 35 de 47 y 12 ausentes (35 + 12 = 47)."
+  ],
+  "2026-12-31": [
+   "UPS 1 (Damián, 8:25, y mensaje de Arturo, 8:28): 5 asistencias, 0 faltas, 3 vacaciones (cuentan como falta) y 0 vacantes: 5 de 6."
   ]
  }
 }
